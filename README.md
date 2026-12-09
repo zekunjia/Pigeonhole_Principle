@@ -2,6 +2,41 @@
 
 These Lean 4 proofs compare finite Ramsey principles, pigeonhole principles, and the first-order consequences of relative 2-randomness in models of arithmetic.
 
+## Diagrams of standard principles
+
+The diagrams use the principles in the [notation table](#notation-and-principles). Solid arrows show implications, and red dashed arrows show nonimplications. An omitted edge carries no assertion.
+
+### Arithmetic implications and separations
+
+Fix $`n\in\mathbb N`$ with $`n\geq1`$. Comparisons are over $`I\Sigma_n`$ in the language $`\lbrace0,1,+,\cdot,x\mapsto2^x,\leq\rbrace`$, with strictly prenex formula classes. For principles $`P,Q`$ displayed below, a solid arrow from $`P`$ to $`Q`$ means $`I\Sigma_n+P\vdash Q`$. A red dashed arrow means that a countable model of $`I\Sigma_n+P+\neg Q`$ exists.
+
+![Arithmetic implications and separations over I Sigma n, with solid implication arrows and red dashed nonimplication arrows.](docs/diagrams/arithmetic_implications.svg)
+
+In $`\mathsf{FRT}^{2}(\Sigma_{n+1})`$, the number of colors ranges over every positive element of the model. The arrows from $`B\Sigma_{n+1}`$ to the Ramsey principles also hold for $`\mathsf{FRT}^{r}(\Sigma_{n+1})`$ for every $`r\in\mathbb N`$ with $`r\geq1`$. The two separations are stated in the [finite Ramsey results](#finite-ramsey-principles).
+
+<details>
+<summary>Lean declarations for the implications</summary>
+
+- Induction implies collection: `FFL.FirstOrder.Arithmetic.BSigma_weakerThan_ISigma` in the bundled Foundation library.
+- Collection implies finite Ramsey and weak pigeonhole: `Pigeonhole_Principle.modelsFRT_of_collection` and `Pigeonhole_Principle.modelsWPHP_of_collection`.
+- The Ramsey reductions to two-color pairs: `Pigeonhole_Principle.ModelsFRT.fixedColors` and `Pigeonhole_Principle.modelsFRTTwoPairs_of_fixedColors`.
+- Weak pigeonhole implies generalized pigeonhole, which implies cardinality: `Pigeonhole_Principle.modelsGPHP_of_wphp` and `Pigeonhole_Principle.modelsCARD_of_gphp`.
+
+</details>
+
+### First-order consequence diagram
+
+Each node is a set of provable sentences in the ordinary first-order language $`\lbrace0,1,+,\cdot,\leq\rbrace`$. The notation $`\mathrm{Cn}`$ denotes deductive closure, and $`\mathrm{Th}_1`$ denotes the first-order consequences of a second-order theory, as in [first-order theories](#first-order-theories).
+
+For the displayed sets of sentences $`T,U`$, a solid arrow from $`T`$ to $`U`$ means $`U\subsetneq T`$; a red dashed arrow means $`\neg(U\subseteq T)`$. Thus all four downward inclusions are strict, and the two middle sets are incomparable.
+
+![The first-order consequence sets form a diamond: weak pigeonhole is at the top, generalized pigeonhole and relative 2-randomness are incomparable in the middle, and cardinality is at the bottom.](docs/diagrams/randomness_consequences.svg)
+
+`Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences`
+
+The full second-order implication from $`2\text{-}\mathsf{WWKL}_0(1/2)`$ to $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ also holds, by `Pigeonhole_Principle.HalfMeasureTrees.halfWWKL_implies_RAN`. Its converse fails, since the first-order consequence sets are already strictly different.
+
+
 ## Main results
 
 The tables give the results and their Lean declarations. The [notation](#notation-and-principles) and the definitions linked below specify the principles, witness systems, colorings, and theories.
@@ -150,9 +185,17 @@ k\mu(X\setminus X_{\lt B})\lt \mu(X).
 
 **Half-concentration** requires this inequality for every weight $`\mu`$ with $`k=2`$.
 
-For nonempty $`X`$ and the unit weight $`\mu(x)=1`$ for $`x\in X`$, this says that more than half the elements of $`X`$ belong to $`X_{\lt B}`$. Requiring this unit-weight condition for every nonempty total $`\Pi_n`$ system is also equivalent to $`\mathsf{WPHP}(\Sigma_{n+1})`$.
+In every model of $`I\Sigma_0`$, half-concentration is equivalent to concentration.
+
+`Pigeonhole_Principle.WitnessSystem.halfConcentrated_iff_concentrated`
+
+For nonempty $`X`$, the half-concentration inequality with unit weight $`\mu(x)=1`$ for $`x\in X`$ says that more than half the elements of $`X`$ belong to $`X_{\lt B}`$. Requiring this unit-weight condition for every nonempty total $`\Pi_n`$ system is also equivalent to $`\mathsf{WPHP}(\Sigma_{n+1})`$.
 
 ### Preservation and unfilled cuts
+
+For $`m\in\mathbb N`$, an extension $`K\supseteq M`$ is $`\Sigma_m`$-elementary, written $`M\preccurlyeq_{\Sigma_m}K`$, if every strictly prenex $`\Sigma_m`$ formula with parameters from $`M`$ has the same truth value in $`M`$ and $`K`$.
+
+An extension $`K\supseteq M`$ is an **end extension** if, for every $`x\in M`$ and $`y\in K`$, $`y\leq x`$ implies $`y\in M`$.
 
 An extension $`K\supseteq M`$ is **cofinal** if, for every $`y\in K`$, there is $`x\in M`$ with $`y\leq x`$.
 
@@ -175,7 +218,7 @@ with cofinal inclusions. Its union $`K=\bigcup_{i\in\mathbb N}M_i`$ is countable
 
 ### Simultaneous preservation and universality
 
-Suppose $`M`$ is countable, and let $`\mathcal I\subseteq\mathcal P(M)`$ be a countable family of proper cuts of $`M`$. There is a countable cofinal $`\Sigma_{n+1}`$-elementary extension
+Suppose $`M`$ is countable, and let $`\mathcal I\subseteq\mathcal P(M)`$ be a countable family of cuts of $`M`$. There is a countable cofinal $`\Sigma_{n+1}`$-elementary extension
 
 ```math
 K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})
@@ -215,6 +258,8 @@ The declaration also proves the following equivalences:
 ### Definable criterion and dual universality
 
 For $`q\in\mathbb N`$ and each $`\Pi_n`$ formula $`\rho(x,z,\bar p)`$ with $`q`$ parameter variables, there is a $`\Pi_{n+2}`$ formula $`\mathrm{HC}_{\rho}(\bar p)`$ chosen independently of the model. For $`\bar p\in M^q`$, the assertion $`M\models\mathrm{HC}_{\rho}(\bar p)`$ means that the system $`(\rho,[0,b)_M,\bar p)`$ is half-concentrated for every $`b\in M`$ with $`b\gt0`$. This uses all coded weights with positive total weight, as in [half-concentration](#witness-systems-and-concentration).
+
+`Pigeonhole_Principle.universalHCFormula_iff`
 
 For countable $`M`$ and a prescribed countable family of cuts, there is one countable cofinal $`\Sigma_{n+1}`$-elementary extension $`K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ leaving those cuts unfilled and satisfying the following equivalences simultaneously for every $`q`$, $`\rho`$, and $`\bar p`$ as above:
 
@@ -323,7 +368,7 @@ The schemes `Pigeonhole_Principle.ModelsRestrictedStar` and `Pigeonhole_Principl
 
 ### Preservation of colorings
 
-Let $`M\models I\Sigma_n`$ be countable. Fix a $`\Pi_n`$-presented two-coloring on a coded set $`S\subseteq M`$, parameters $`\bar{p}\in M^q`$ with $`q\in\mathbb N`$, and $`a\in M`$ with $`a\geq2`$. **Preservation** means that the same presentation and codes define a two-coloring in the extension and still have no coded homogeneous set of size $`a`$.
+Let $`M\models I\Sigma_n`$ be countable. Fix a [coloring instance](#star-and-block-conditions) on a coded set $`S\subseteq M`$, given by a $`\Pi_n`$ presentation with parameters $`\bar{p}\in M^q`$, where $`q\in\mathbb N`$, and fix $`a\in M`$ with $`a\geq2`$. **Preservation** means that the same presentation and codes define a two-coloring in the extension and still have no coded homogeneous set of size $`a`$.
 
 The two witness systems in the restricted star and block conditions describe color witnesses and opposite-color witnesses in coded $`a`$-element subsets. Preservation in a $`\Sigma_{n+1}`$-elementary extension satisfying $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ is equivalent to concentration of these two systems. An entire family satisfying this criterion can be preserved in one cofinal extension, while leaving any prescribed countable family of cuts unfilled.
 
@@ -437,6 +482,10 @@ for every $`j\in M`$, with totality for cofinally many $`j\in M`$. Thus the same
 The separator scheme consists of these sentences for all $`\varphi\in\Sigma_2`$. It is implied by $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$. Over $`I\Sigma_1`$, it is equivalent to one fixed instance and implies $`\mathsf{CARD}(\Sigma_2)`$.
 
 The countermodel construction supplies one fixed diagonal formula $`\varphi_{\mathrm d}(u,a,j,z)\in\Sigma_2`$ for which $`\mathrm{Sep}_{\varphi_{\mathrm d}}`$ fails in a countable model of $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$. This is the sentence in $`H\setminus G`$ named in the result table.
+
+The formula $`\varphi_{\mathrm d}`$ is obtained from the fixed parameter-free $`\Sigma_2`$ occurrence formula $`\chi`$ of a [universal finite sequence](#programs-and-universal-finite-sequences). In every $`M\models I\Sigma_1`$, for $`u,a,j,z\in M`$, $`\varphi_{\mathrm d}(u,a,j,z)`$ holds exactly when $`\chi(\langle z,\langle j,\langle u,a\rangle\rangle\rangle)`$ holds, where the brackets denote the arithmetic pairing function.
+
+`Pigeonhole_Principle.SeparatorDiagonal.formula_iff`
 
 ### Amenable random sets
 
