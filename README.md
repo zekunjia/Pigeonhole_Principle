@@ -15,13 +15,13 @@ Fix $`n\in\mathbb N`$ with $`n\geq1`$. Comparisons are over $`I\Sigma_n`$ in the
 In $`\mathsf{FRT}^{2}(\Sigma_{n+1})`$, the number of colors ranges over every positive element of the model. The arrows from $`B\Sigma_{n+1}`$ to the Ramsey principles also hold for $`\mathsf{FRT}^{r}(\Sigma_{n+1})`$ for every $`r\in\mathbb N`$ with $`r\geq1`$. The two separations are stated in the [finite Ramsey results](#finite-ramsey-principles).
 
 <details>
-<summary>Lean declarations for the implications</summary>
+<summary>Sources and Lean declarations for the implications</summary>
 
-- Induction implies collection: `FFL.FirstOrder.Arithmetic.BSigma_weakerThan_ISigma`, for the bundled Foundation library's `FFL.FirstOrder.Arithmetic.ISigma` and `FFL.FirstOrder.Arithmetic.BSigma` theories. The remaining implication declarations use this project's arithmetic syntax and schemes.
-- Collection implies finite Ramsey and weak pigeonhole: `Pigeonhole_Principle.modelsFRT_of_collection` and `Pigeonhole_Principle.modelsWPHP_of_collection`.
-- Finite Ramsey with every positive number of colors implies its two-color version: `Pigeonhole_Principle.ModelsFRT.fixedColors`.
-- Two-color finite Ramsey for triples implies two-color finite Ramsey for pairs: `Pigeonhole_Principle.modelsFRTFixedColors_two_two_of_three_two`.
-- Weak pigeonhole implies generalized pigeonhole, which implies cardinality: `Pigeonhole_Principle.modelsGPHP_of_wphp` and `Pigeonhole_Principle.modelsCARD_of_gphp`.
+- Induction implies collection: `FFL.FirstOrder.Arithmetic.BSigma_weakerThan_ISigma`, for the bundled Foundation library's `FFL.FirstOrder.Arithmetic.ISigma` and `FFL.FirstOrder.Arithmetic.BSigma` theories. The remaining implication declarations use this project's arithmetic syntax and schemes. See [Paris–Kirby][paris-kirby] for the induction–collection hierarchy.
+- Collection implies finite Ramsey and weak pigeonhole: `Pigeonhole_Principle.modelsFRT_of_collection` and `Pigeonhole_Principle.modelsWPHP_of_collection`. For finite Ramsey, see [Wang, Proposition 3.1(5)][wang-basics]. For weak pigeonhole, use the equivalence between collection and the usual pigeonhole principle proved by [Dimitracopoulos–Paris][dimitracopoulos-paris], restated in [BCWWY, Theorem 2.3][bcwwy].
+- Finite Ramsey with every positive number of colors implies its two-color version: `Pigeonhole_Principle.ModelsFRT.fixedColors`. This follows directly from the definition; see [Wang, §2][wang-formalizations].
+- Two-color finite Ramsey for triples implies two-color finite Ramsey for pairs: `Pigeonhole_Principle.modelsFRTFixedColors_two_two_of_three_two`. See [Wang, Proposition 3.1(3)][wang-basics].
+- Weak pigeonhole implies generalized pigeonhole, which implies cardinality: `Pigeonhole_Principle.modelsGPHP_of_wphp` and `Pigeonhole_Principle.modelsCARD_of_gphp`. See [Wang, Proposition 3.1(2)][wang-basics]. [Kaye, §3.2, p. 551][kaye] also gives the implication from generalized pigeonhole to cardinality.
 
 </details>
 
@@ -141,6 +141,8 @@ In the following table, $`m,r\in\mathbb N`$ satisfy $`m,r\geq1`$. For second-ord
 | $`2\text{-}\mathsf{RAN}`$ (relative 2-randomness principle) | For every $`Z\in\mathcal S`$, there is $`Y\in\mathcal S`$ that is [2-random](#randomness-tests) relative to $`Z`$: every relative tree test has a level $`i\in M`$ such that $`Y`$ is a path through none of its trees $`T_{i,j}`$, $`j\in M`$. |
 | $`2\text{-}\mathsf{WWKL}_0(1/2)`$ | $`\mathsf{RCA}_0`$ plus the assertion that, for every $`Z\in\mathcal S`$, every $`\Delta^0_2(Z)`$ binary tree satisfying the [half-measure condition](#half-measure-trees) has a path in $`\mathcal S`$. |
 
+The weak pigeonhole and half-measure tree formulations follow [BCWWY, Definitions 2.5 and 3.1][bcwwy]. The cardinality and generalized pigeonhole schemes originate in [Kaye, §§3.1–3.2][kaye]; their restrictions by formula complexity and the definable finite Ramsey notation follow [Wang, §2][wang-formalizations].
+
 The underlying development uses the language $`\lbrace 0,1,+,\cdot,x\mapsto2^x,\leq\rbrace`$. The ordinary-language Ramsey variants use $`\lbrace 0,1,+,\cdot,\lt\rbrace`$. The comparisons of $`C,G,H,W`$, the separator consequences of $`2\text{-}\mathsf{RAN}`$, and the stated nonprovability results also have ordinary-language formalizations in $`\lbrace 0,1,+,\cdot,\leq\rbrace`$.
 
 A two-coloring $`c:[S]^2\to\lbrace0,1\rbrace`$, where $`S\subseteq M`$, is **transitive** if, for every $`x,y,z\in S`$ with $`x\lt y\lt z`$, equality of the colors of $`\lbrace x,y\rbrace`$ and $`\lbrace y,z\rbrace`$ implies that $`\lbrace x,z\rbrace`$ has that same color.
@@ -157,7 +159,7 @@ E_1(a,k)=k(a-1)+1.
 E_{r+1}(a,k)=(E_r(a,k)+1)k^{\binom{E_r(a,k)}{r}}.
 ```
 
-This is an **Erdős–Rado-type bound**, obtained from the successive refinement argument in [Erdős–Rado, Theorem 1 and its proof, pp. 420–422][erdos-rado]. For each strictly prenex $`\Sigma_n`$ coloring formula, $`I\Sigma_n`$ proves that every $`k`$-coloring it defines on the $`r`$-element subsets of $`[0,E_r(a,k))`$ has a coded homogeneous set of size $`a`$, uniformly in positive $`a,k`$ and the formula's number parameters.
+This is an **Erdős–Rado-type bound**, obtained from the successive refinement argument in [Erdős–Rado, Theorem 1 and its proof, pp. 420–423][erdos-rado]. For each strictly prenex $`\Sigma_n`$ coloring formula, $`I\Sigma_n`$ proves that every $`k`$-coloring it defines on the $`r`$-element subsets of $`[0,E_r(a,k))`$ has a coded homogeneous set of size $`a`$, uniformly in positive $`a,k`$ and the formula's number parameters.
 
 For two-colorings of pairs, $`I\Sigma_n`$ also proves the classical [Erdős–Szekeres binomial bound, p. 466, equation (3)][erdos-szekeres]: every such $`\Sigma_n`$-definable coloring of the pairs from $`[0,b)`$ has a coded homogeneous set of size $`a`$ when
 
@@ -563,12 +565,15 @@ import Pigeonhole_Principle
 
 ## References
 
-- **BCWWY.** David Belanger, C. T. Chong, Wei Wang, Tin Lok Wong, and Yue Yang. “Where pigeonhole principles meet König lemmas.” *Transactions of the American Mathematical Society* 374(11) (2021), 8275–8303. [arXiv:1912.03487](https://arxiv.org/abs/1912.03487). See Corollary 3.15 and Theorem 4.1.
-- **Erdős–Rado.** P. Erdős and R. Rado. “Combinatorial Theorems on Classifications of Subsets of a Given Set.” *Proceedings of the London Mathematical Society*, Series 3, 2(1) (1952), 417–439. [doi:10.1112/plms/s3-2.1.417](https://doi.org/10.1112/plms/s3-2.1.417). See Theorem 1 and its proof, pp. 420–422.
+- **BCWWY.** David Belanger, C. T. Chong, Wei Wang, Tin Lok Wong, and Yue Yang. “Where pigeonhole principles meet König lemmas.” *Transactions of the American Mathematical Society* 374(11) (2021), 8275–8303. [arXiv:1912.03487v1](https://arxiv.org/abs/1912.03487v1), submitted 7 December 2019. Numbered results and definitions cited here follow arXiv v1; see Definitions 2.5 and 3.1, Theorem 2.3, Corollary 3.15, and Theorem 4.1.
+- **Dimitracopoulos–Paris.** C. Dimitracopoulos and J. Paris. “The Pigeonhole Principle and Fragments of Arithmetic.” *Zeitschrift für mathematische Logik und Grundlagen der Mathematik* 32 (1986), 73–80. [doi:10.1002/malq.19860320109](https://doi.org/10.1002/malq.19860320109).
+- **Erdős–Rado.** P. Erdős and R. Rado. “Combinatorial Theorems on Classifications of Subsets of a Given Set.” *Proceedings of the London Mathematical Society*, Series 3, 2(1) (1952), 417–439. [doi:10.1112/plms/s3-2.1.417](https://doi.org/10.1112/plms/s3-2.1.417). See Theorem 1 and its proof, pp. 420–423.
 - **Erdős–Szekeres.** P. Erdős and G. Szekeres. “A combinatorial problem in geometry.” *Compositio Mathematica* 2 (1935), 463–470. [Original article](https://numdam.org/item/CM_1935__2__463_0/). See p. 466, equation (3).
-- **Hamkins.** Joel David Hamkins. “The Modal Logic of Arithmetic Potentialism and the Universal Algorithm.” *Philosophia Mathematica* 34(1) (2026), 137–182. [doi:10.1093/philmat/nkag001](https://doi.org/10.1093/philmat/nkag001). [arXiv:1801.04599v5](https://arxiv.org/abs/1801.04599v5), first posted 2018; see §4.1, Theorem 18 in this version.
+- **Hamkins.** Joel David Hamkins. “The Modal Logic of Arithmetic Potentialism and the Universal Algorithm.” *Philosophia Mathematica* 34(1) (2026), 137–182. [doi:10.1093/philmat/nkag001](https://doi.org/10.1093/philmat/nkag001). [arXiv:1801.04599v5](https://arxiv.org/abs/1801.04599v5), first posted 2018; see §4.1, Theorem 18, p. 16 of the [v5 PDF](https://arxiv.org/pdf/1801.04599v5#page=16).
+- **Kaye.** Richard Kaye. “The Theory of κ-like Models of Arithmetic.” *Notre Dame Journal of Formal Logic* 36(4) (1995), 547–559. [doi:10.1305/ndjfl/1040136915](https://doi.org/10.1305/ndjfl/1040136915). See §§3.1–3.2, pp. 550–551.
 - **Nies–Shafer.** André Nies and Paul Shafer. “Randomness notions and reverse mathematics.” *The Journal of Symbolic Logic* 85(1) (2020), 271–299. [doi:10.1017/jsl.2019.50](https://doi.org/10.1017/jsl.2019.50). [arXiv:1808.02746](https://arxiv.org/abs/1808.02746). See Definitions 3.5–3.7.
-- **Wang.** Wei Wang. “Finite Combinatorics and Fragments of Arithmetic.” [arXiv:2506.17943v2](https://arxiv.org/abs/2506.17943v2), first posted 2025; revised 2026. See Corollary 5.4.
+- **Paris–Kirby.** J. B. Paris and L. A. S. Kirby. “Σₙ-Collection Schemas in Arithmetic.” In *Logic Colloquium ’77*, *Studies in Logic and the Foundations of Mathematics* 96, North-Holland, 1978, 199–209. [doi:10.1016/S0049-237X(08)72003-2](https://doi.org/10.1016/S0049-237X(08)72003-2).
+- **Wang.** Wei Wang. “Finite Combinatorics and Fragments of Arithmetic.” [arXiv:2506.17943v2](https://arxiv.org/abs/2506.17943v2), first posted 2025; revised 2026. See §2, Proposition 3.1(2), (3), (5), and Corollary 5.4.
 
 [bcwwy]: https://arxiv.org/html/1912.03487v1
 [erdos-rado]: https://www.cs.umd.edu/~gasarch/TOPICS/canramsey/ErdosRado2.pdf
@@ -576,3 +581,8 @@ import Pigeonhole_Principle
 [hamkins]: https://arxiv.org/html/1801.04599v5#S4.SS1
 [nies-shafer]: https://peshafer.github.io/NiesShaferRMofRandomness.pdf
 [wang]: https://arxiv.org/html/2506.17943v2#S5
+[dimitracopoulos-paris]: https://doi.org/10.1002/malq.19860320109
+[kaye]: https://projecteuclid.org/journals/notre-dame-journal-of-formal-logic/volume-36/issue-4/The-Theory-of-kappa-like-Models-of-Arithmetic/10.1305/ndjfl/1040136915.pdf#page=4
+[paris-kirby]: https://doi.org/10.1016/S0049-237X(08)72003-2
+[wang-formalizations]: https://arxiv.org/html/2506.17943v2#S2
+[wang-basics]: https://arxiv.org/html/2506.17943v2#S3
