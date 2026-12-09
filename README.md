@@ -8,7 +8,6 @@ The tables give the results and their Lean declarations. The [notation](#notatio
 
 ### Finite Ramsey principles
 
-
 Fix $`n\in\mathbb N`$ with $`n\geq1`$.
 
 | Statement | Lean declaration |
@@ -33,7 +32,9 @@ Fix $`n\in\mathbb N`$ with $`n\geq1`$ and $`M\models I\Sigma_n`$. See [witness s
 | --- | --- |
 | $`M\models\mathsf{WPHP}(\Sigma_{n+1})`$ if and only if every total $`\Pi_n`$ witness system is concentrated. Equivalently, each nonempty total system has a witness bound covering more than half its coded domain. | `Pigeonhole_Principle.weakPigeonhole_iff_weighted_and_unit_concentration` |
 | If $`M`$ is countable, a $`\Pi_n`$ witness system is concentrated if and only if it remains total in some $`\Sigma_{n+1}`$-elementary extension satisfying $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$. | `Pigeonhole_Principle.concentration_iff_preservable_in_weakPigeonhole_extension` |
+| For countable $`M`$, there is a [chain of countable cofinal $`\Sigma_{n+1}`$-elementary extensions](#chains-preserving-concentration) whose union satisfies $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ and leaves any prescribed countable family of cuts of $`M`$ unfilled. Every concentrated system in any stage stays concentrated in every later stage and in the union. | `Pigeonhole_Principle.concentration_iff_preservable_in_weakPigeonhole_extension` |
 | If $`M`$ is countable, one countable cofinal $`\Sigma_{n+1}`$-elementary extension $`K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ preserves every concentrated system and leaves any prescribed countable family of cuts unfilled. A $`\Pi_{n+2}`$ sentence with parameters in $`M`$ holds in $`K`$ exactly when it holds in some $`\Sigma_{n+1}`$-elementary extension satisfying $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$. See [simultaneous preservation and universality](#simultaneous-preservation-and-universality). | `Pigeonhole_Principle.concentration_and_universal_weakPigeonhole_extension` |
+| For countable $`M`$, a countable cofinal universal extension $`K`$ has a [definable criterion $`\mathrm{HC}_{\rho}\in\Pi_{n+2}`$](#definable-criterion-and-dual-universality) for totality of each $`\Pi_n`$ witness relation. A $`\Sigma_{n+2}`$ formula with parameters in $`M`$ holds in $`K`$ exactly when it holds in every $`\Sigma_{n+1}`$-elementary $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ extension. Failure of $`\mathrm{HC}_{\rho}`$ gives one positive bound in $`M`$ below which every such extension has an unwitnessed input. Prescribed countably many cuts can be left unfilled. | `Pigeonhole_Principle.exists_pi_universal_weakPigeonhole_extension` |
 | For each $`\rho\in\Pi_n`$, one formula $`\theta\in\Sigma_{n+1}`$ works in every $`M\models I\Sigma_n`$: if every witness bound leaves at least half of a positive weight $`V\in M`$ unwitnessed in a total system based on $`\rho`$, then an instance of $`\theta`$ defines $`[0,2h)_M\to[0,h)_M`$ injectively, where $`h=\lfloor V/2\rfloor\in M`$ and $`h\geq1`$. See [the uniform injection](#a-uniform-injection-from-failure-of-half-concentration). | `Pigeonhole_Principle.exists_uniform_injection_of_half_concentration_failure` |
 | If $`M`$ is countable, a $`\Pi_n`$-presented two-coloring of pairs and an excluded homogeneous size $`a\in M`$, $`a\geq2`$, are [preservable](#preservation-of-colorings) in a $`\Sigma_{n+1}`$-elementary $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ extension if and only if the color and opposite-color witness systems are concentrated. | `Pigeonhole_Principle.concentrated_iff_coloring_preservable` |
 | For countable $`M`$, any family of such colorings with concentrated witness systems can be preserved in one countable cofinal $`\Sigma_{n+1}`$-elementary $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ extension, leaving any prescribed countable family of cuts unfilled. | `Pigeonhole_Principle.exists_extension_preserving_colorings` |
@@ -54,30 +55,38 @@ Fix $`n\in\mathbb N`$ with $`n\geq1`$ and $`M\models I\Sigma_n`$. In the rows in
 
 ### Relative 2-randomness and first-order theories
 
-The theories $`C,G,H,W`$ and the separator sentences $`\mathrm{Sep}_\varphi`$ are defined in [first-order consequences of randomness](#first-order-consequences-of-randomness). Inclusions here compare provable first-order consequences.
+The [randomness tests](#randomness-tests), [sentence $`\Gamma`$](#one-sentence-for-generalized-pigeonhole), theories $`C,G,H,W`$, and separator sentences $`\mathrm{Sep}_\varphi`$ are defined in [first-order consequences of randomness](#first-order-consequences-of-randomness). Inclusions here compare provable first-order consequences.
 
 | Result | Lean declaration |
 | --- | --- |
 | There is a countable $`(M,\mathcal S)\models\mathsf{RCA}_0+2\text{-}\mathsf{RAN}+\neg\mathsf{GPHP}(\Sigma_2)`$. One fixed $`\Sigma_2`$ formula $`\theta`$ and $`c\in M`$ satisfy: for every $`b\in M`$, some $`p\in M`$ makes $`\theta_p`$ define an injection $`[0,b)_M\to[0,c)_M`$. | `Pigeonhole_Principle.Randomness.exists_randomness_model_without_generalizedPigeonhole` |
 | $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ proves $`\mathrm{Sep}_\varphi`$ for every $`\Sigma_2`$ formula $`\varphi(u,a,j,z)`$. | `Pigeonhole_Principle.OrdinaryHenkinBridge.randomness_proves_separator_sentence` |
-| For a fixed $`\Sigma_2`$ formula $`\varphi(u,a,j,z)`$, there is a countable $`M\models I\Sigma_1+\mathsf{GPHP}(\Sigma_2)+\neg\mathrm{Sep}_\varphi`$. | `Pigeonhole_Principle.SeparatorDiagonal.exists_generalizedPigeonhole_model_without_diagonal_separator` |
-| $`G`$ and $`H`$ are incomparable. Explicit arithmetic sentences belong to $`G\setminus H`$ and $`H\setminus G`$. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.generalizedPigeonhole_randomness_incomparable_diagonal` |
+| There is a $`\Sigma_2`$ formula $`\varphi_{\mathrm d}(u,a,j,z)`$ and a countable $`M\models I\Sigma_1+\mathsf{GPHP}(\Sigma_2)+\neg\mathrm{Sep}_{\varphi_{\mathrm d}}`$. | `Pigeonhole_Principle.SeparatorDiagonal.exists_generalizedPigeonhole_model_without_diagonal_separator` |
+| $`G`$ and $`H`$ are incomparable: $`\Gamma\in G\setminus H`$ and $`\mathrm{Sep}_{\varphi_{\mathrm d}}\in H\setminus G`$, for the diagonal formula $`\varphi_{\mathrm d}`$ above. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.generalizedPigeonhole_randomness_incomparable_diagonal` |
 | $`C\subsetneq H\subsetneq W`$ and $`C\subsetneq G\subsetneq W`$. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences` |
 | $`\mathrm{Th}_1(2\text{-}\mathsf{WWKL}_0(1/2))=W`$. In particular, $`H\subsetneq\mathrm{Th}_1(2\text{-}\mathsf{WWKL}_0(1/2))`$. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences` |
 | $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ does not prove $`\mathsf{WPHP}(\Sigma_2)`$; a fixed instance is unprovable. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.rca0_ran_does_not_prove_wphp`; `Pigeonhole_Principle.FirstOrderComparison.Ordinary.fixed_wphp_not_mem_h` |
 | Over $`I\Sigma_1`$, the separator scheme is equivalent to one fixed separator sentence and implies $`\mathsf{CARD}(\Sigma_2)`$. | `Pigeonhole_Principle.OrdinaryHenkinBridge.universal_separator_theory_closure_eq_separator_theory`; `Pigeonhole_Principle.OrdinaryHenkinBridge.separator_theory_proves_cardinality` |
+| Over $`I\Sigma_1`$, the single sentence $`\Gamma`$, a generalized pigeonhole instance for a universal $`\Sigma_2`$ formula, is equivalent to the full scheme $`\mathsf{GPHP}(\Sigma_2)`$. | `Pigeonhole_Principle.OrdinaryHenkinBridge.gamma_theory_closure_eq_generalizedPigeonhole` |
+| In every $`(M,\mathcal S)\models\mathsf{RCA}_0`$, for $`Y,Z\in\mathcal S`$, the tree-test and certificate-test definitions of 2-randomness relative to $`Z`$ are equivalent. | `Pigeonhole_Principle.certificate_random_iff_tree_random`; `Pigeonhole_Principle.certificate_random_iff_multitape_tree_random` |
 | If $`M\models I\Sigma_1`$ admits an [amenable](#amenable-random-sets) 2-random set $`R\subseteq M`$, there is $`\mathcal S\subseteq\mathcal P(M)`$ with $`(M,\mathcal S)\models\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$. If $`M`$ is countable, $`\mathcal S`$ can be countable. | `Pigeonhole_Principle.OracleMultitape.exists_randomness_expansion_of_amenable_random`; `Pigeonhole_Principle.OracleMultitape.exists_countable_randomness_expansion_of_amenable_random` |
 
 ### Further constructions
 
 | Result | Lean declaration |
 | --- | --- |
-| One program with a halting oracle computes the entries of a sequence by index, and $`\mathsf{PA}`$ proves that the sequence is finite. In every $`M\models\mathsf{PA}`$, every coded extension of that sequence is realized in a $`\Sigma_1`$-elementary end extension $`N\models\mathsf{PA}`$. | `Pigeonhole_Principle.UniversalSequence.OrderedMachine.exists_universal_finite_sequence_program` |
+| There are a fixed [halting-oracle program](#programs-and-universal-finite-sequences) and a parameter-free $`\Sigma_2`$ formula $`\chi(x)`$ such that, in every $`M\models\mathsf{PA}`$, the program computes a coded finite sequence $`s`$ by index and $`\chi(x)`$ holds exactly for the values occurring in $`s`$. The theory $`\mathsf{PA}`$ proves finiteness. For every coded sequence $`t`$ in $`M`$ extending $`s`$, there is a $`\Sigma_1`$-elementary end extension $`N\models\mathsf{PA}`$ in which the program's sequence is exactly $`t`$ and $`\chi(x)`$ holds exactly for its values. | `Pigeonhole_Principle.UniversalSequence.OrderedMachine.exists_universal_finite_sequence_program` |
 | In the [coded product-thinning theorem](#coded-product-thinning), restricting each of $`h`$ factors by $`12h`$ tower iterations bounds every coded clique in the combined images of $`k`$ maps by $`3\cdot6^h k`$, for $`h,k\in\mathbb N`$ with $`k\geq1`$. | `Pigeonhole_Principle.exists_product_thinning_with_clique_bound` |
 
 ## Notation and principles
 
-Let $`m,r\in\mathbb N`$ with $`m,r\geq1`$, and let $`M`$ be a model of arithmetic. For second-order principles, use $`(M,\mathcal S)`$ with $`\mathcal S\subseteq\mathcal P(M)`$. In $`\mathsf{FRT}^r_k`$, $`k\in M`$ and $`k>0`$.
+Let $`M`$ be a model of arithmetic. Indices in $`\mathbb N`$ are standard natural numbers; elements of $`M`$ may be nonstandard. For $`b\in M`$, write $`[0,b)_M=\lbrace x\in M\mid x\lt b\rbrace`$. For $`q\in\mathbb N`$ and $`\bar p\in M^q`$, $`\theta_{\bar p}`$ denotes the instance of $`\theta`$ obtained by fixing its parameter variables to $`\bar p`$. For $`S\subseteq M`$ and $`r\in\mathbb N`$, $`[S]^r`$ denotes the $`r`$-element subsets of $`S`$.
+
+For $`m\in\mathbb N`$, the formula classes are **strictly prenex**. The classes $`\Sigma_0=\Pi_0=\Delta_0`$ consist of bounded formulas. Recursively, $`\Sigma_{m+1}`$ consists of formulas $`\exists\bar u\,\psi`$ with $`\psi\in\Pi_m`$, and $`\Pi_{m+1}`$ consists of formulas $`\forall\bar u\,\psi`$ with $`\psi\in\Sigma_m`$. The tuple $`\bar u`$ may be empty. Arbitrary bounded quantification outside the bounded matrix is not included in these classes.
+
+A **coded set** $`X\subseteq[0,b)_M`$, where $`b\in M`$, is represented by the binary digits of a code $`c\in M`$ with $`c\lt2^b`$. Coded sequences and functions are represented by numerical tables in $`M`$. Their lengths and cardinalities are computed in $`M`$ and may be nonstandard.
+
+In the following table, $`m,r\in\mathbb N`$ satisfy $`m,r\geq1`$. For second-order principles, use $`(M,\mathcal S)`$ with $`\mathcal S\subseteq\mathcal P(M)`$. In $`\mathsf{FRT}^r_k`$, $`k\in M`$ and $`k>0`$.
 
 | Notation | Meaning |
 | --- | --- |
@@ -88,10 +97,12 @@ Let $`m,r\in\mathbb N`$ with $`m,r\geq1`$, and let $`M`$ be a model of arithmeti
 | $`\mathsf{FRT}^{r}(\Sigma_m)`$ | $`\mathsf{FRT}^{r}_{k}(\Sigma_m)`$ for every positive $`k\in M`$. |
 | $`I\Sigma_m`$ | Induction for $`\Sigma_m`$ formulas with parameters. |
 | $`B\Sigma_m`$ | Collection for $`\Sigma_m`$ formulas with parameters. |
-| $`2\text{-}\mathsf{RAN}`$ (relative 2-randomness principle) | For every $`Z\in\mathcal S`$, there is $`Y\in\mathcal S`$ that is 2-random relative to $`Z`$, with the randomness tests interpreted in $`M`$. |
+| $`2\text{-}\mathsf{RAN}`$ (relative 2-randomness principle) | For every $`Z\in\mathcal S`$, there is $`Y\in\mathcal S`$ that is [2-random relative to $`Z`$](#randomness-tests): every relative tree test has a level $`i\in M`$ such that $`Y`$ is a path through none of its trees $`T_{i,j}`$, $`j\in M`$. |
 | $`2\text{-}\mathsf{WWKL}_0(1/2)`$ | $`\mathsf{RCA}_0`$ plus the assertion that, for every $`Z\in\mathcal S`$, every $`\Delta^0_2(Z)`$ binary tree satisfying the [half-measure condition](#half-measure-trees) has a path in $`\mathcal S`$. |
 
 The underlying development uses the language $`\lbrace 0,1,+,\cdot,x\mapsto2^x,\leq\rbrace`$. The ordinary-language Ramsey variants use $`\lbrace 0,1,+,\cdot,\lt\rbrace`$. The comparisons of $`C,G,H,W`$, the separator consequences of $`2\text{-}\mathsf{RAN}`$, and the stated nonprovability results also have ordinary-language formalizations in $`\lbrace 0,1,+,\cdot,\leq\rbrace`$.
+
+A two-coloring $`c:[S]^2\to\lbrace0,1\rbrace`$, where $`S\subseteq M`$, is **transitive** if, for every $`x,y,z\in S`$ with $`x\lt y\lt z`$, equality of the colors of $`\lbrace x,y\rbrace`$ and $`\lbrace y,z\rbrace`$ implies that $`\lbrace x,z\rbrace`$ has that same color.
 
 ## Explicit Ramsey bounds
 
@@ -143,9 +154,24 @@ For nonempty $`X`$ and the unit weight $`\mu(x)=1`$ for $`x\in X`$, this says th
 
 ### Preservation and unfilled cuts
 
+An extension $`K\supseteq M`$ is **cofinal** if, for every $`y\in K`$, there is $`x\in M`$ with $`y\leq x`$.
+
 For an extension $`K\supseteq M`$, a witness system from $`M`$ is interpreted using the same formula, parameters, and domain code. Concentration is **preserved** if the interpreted system is concentrated in $`K`$, with its domain and weights coded in $`K`$.
 
-For a proper cut $`I\subsetneq M`$, the extension $`K`$ **leaves $`I`$ unfilled** if, for every $`y\in K`$, either $`y\leq a`$ for some $`a\in I`$, or $`b\leq y`$ for some $`b\in M\setminus I`$.
+A **cut** $`I\subseteq M`$ is nonempty, proper, downward closed, and closed under successor. The extension $`K`$ **leaves $`I`$ unfilled** if, for every $`y\in K`$, either $`y\leq a`$ for some $`a\in I`$, or $`b\leq y`$ for some $`b\in M\setminus I`$.
+
+### Chains preserving concentration
+
+Suppose $`M`$ is countable, and let $`\mathcal I\subseteq\mathcal P(M)`$ be a countable family of cuts. There is a chain of countable models of $`I\Sigma_n`$,
+
+```math
+M=M_0\preccurlyeq_{\Sigma_{n+1}}M_1
+\preccurlyeq_{\Sigma_{n+1}}M_2\preccurlyeq_{\Sigma_{n+1}}\cdots,
+```
+
+with cofinal inclusions. Its union $`K=\bigcup_{i\in\mathbb N}M_i`$ is countable and satisfies $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$. Each $`M_i`$ is cofinal and $`\Sigma_{n+1}`$-elementary in $`K`$. For every $`i,j\in\mathbb N`$ with $`i\leq j`$, every concentrated $`\Pi_n`$ witness system in $`M_i`$ stays concentrated in $`M_j`$ and in $`K`$. The model $`K`$ leaves every $`I\in\mathcal I`$ unfilled.
+
+`Pigeonhole_Principle.concentration_iff_preservable_in_weakPigeonhole_extension`
 
 ### Simultaneous preservation and universality
 
@@ -185,6 +211,39 @@ The declaration also proves the following equivalences:
 - A $`\Pi_n`$ witness system in $`M`$ is concentrated if and only if its interpretation is total in some $`\Sigma_{n+1}`$-elementary extension of $`M`$ satisfying $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$.
 
 `Pigeonhole_Principle.concentration_and_universal_weakPigeonhole_extension`
+
+### Definable criterion and dual universality
+
+For $`q\in\mathbb N`$ and each $`\Pi_n`$ formula $`\rho(x,z,\bar p)`$ with $`q`$ parameter variables, there is a $`\Pi_{n+2}`$ formula $`\mathrm{HC}_{\rho}(\bar p)`$ chosen independently of the model. For $`\bar p\in M^q`$, the assertion $`M\models\mathrm{HC}_{\rho}(\bar p)`$ means that the system $`(\rho,[0,b)_M,\bar p)`$ is half-concentrated for every $`b\in M`$ with $`b>0`$. This uses all coded weights with positive total weight, as in [half-concentration](#witness-systems-and-concentration).
+
+For countable $`M`$ and a prescribed countable family of cuts, there is one countable cofinal $`\Sigma_{n+1}`$-elementary extension $`K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ leaving those cuts unfilled and satisfying the following equivalences simultaneously for every $`q`$, $`\rho`$, and $`\bar p`$ as above:
+
+```math
+K\models\forall x\,\exists z\,\rho(x,z,\bar p)
+\quad\Longleftrightarrow\quad
+M\models\mathrm{HC}_{\rho}(\bar p).
+```
+
+These conditions are also equivalent to the existence of an extension $`L\supseteq M`$ satisfying
+
+```math
+M\preccurlyeq_{\Sigma_{n+1}}L,\qquad
+L\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1}),
+```
+
+and $`L\models\forall x\,\exists z\,\rho(x,z,\bar p)`$. Number quantifiers in these sentences range over the model in which the sentence is evaluated.
+
+For every $`q\in\mathbb N`$ and $`\bar a\in M^q`$, this same $`K`$ satisfies a $`\Pi_{n+2}`$ formula $`\alpha(\bar a)`$ exactly when some such $`L`$ satisfies it. It satisfies a $`\Sigma_{n+2}`$ formula $`\beta(\bar a)`$ exactly when every such $`L`$ satisfies it. Here $`L`$ has arbitrary cardinality and need not be cofinal over $`M`$.
+
+If $`M\models\neg\mathrm{HC}_{\rho}(\bar p)`$, there is one $`b\in M`$ with $`b>0`$ such that every such $`L`$ contains $`x\in[0,b)_L`$ with
+
+```math
+L\models\forall z\,\neg\rho(x,z,\bar p).
+```
+
+The bound $`b`$ is chosen before $`L`$; the input $`x`$ may depend on $`L`$.
+
+`Pigeonhole_Principle.exists_pi_universal_weakPigeonhole_extension`
 
 ### A uniform injection from failure of half-concentration
 
@@ -242,6 +301,8 @@ Fix $`q\in\mathbb N`$ and a formula $`\rho(x,y,i,z,\bar{p})\in\Pi_n`$. A **color
 
 For $`B\in M`$, an edge is **unresolved at $`B`$** if it has no color witness in $`[0,B)_M`$.
 
+For a coded set $`R\subseteq M`$, a **coded orientation** of $`[R]^2`$ chooses exactly one of $`x\to y`$ and $`y\to x`$ for each pair of distinct $`x,y\in R`$, with the directed edges represented by a code in $`M`$. An **out-neighbor** of $`x\in R`$ is a vertex $`y\in R`$ for which $`x\to y`$.
+
 **Star condition.** For every $`a\in M`$ with $`a\geq2`$, there is $`N\in M`$ such that every coloring instance with no coded homogeneous set of size $`a`$ satisfies the following. For every coded $`R\subseteq S`$ with $`|R|\geq N`$ and every coded orientation of $`[R]^2`$, there are $`x\in R`$ and $`i\in\lbrace 0,1\rbrace`$ such that, for every $`B\in M`$, there is an out-neighbor $`y\in R`$ of $`x`$ for which $`\lbrace x,y\rbrace`$ has color $`i`$ and is unresolved at $`B`$.
 
 **Block condition.** For every $`a,t,k,\ell\in M`$ with $`a\geq2`$ and $`t,k,\ell>0`$, there is $`D\in M`$ such that every coloring instance with no coded homogeneous set of size $`a`$ satisfies the following. For every coded $`R\subseteq S`$, every coded orientation of $`[R]^2`$, and every coded sequence $`(A_j)_{j\in[0,D)_M}`$ of pairwise disjoint subsets of $`R`$ of size $`\ell`$, there is $`j\in[0,D)_M`$ such that every $`x\in A_j`$ has these properties:
@@ -268,6 +329,49 @@ The two witness systems in the restricted star and block conditions describe col
 
 ## First-order consequences of randomness
 
+### Randomness tests
+
+Let $`M\models I\Sigma_1`$, and let $`Y,Z\subseteq M`$ be [amenable](#amenable-random-sets). Write $`2^\ell_M`$ for the coded binary strings of length $`\ell\in M`$, and $`2^{\lt M}=\bigcup_{\ell\in M}2^\ell_M`$. A binary tree $`T\subseteq2^{\lt M}`$ is closed under initial segments. Write $`Y\in[T]`$ when every coded initial segment of $`Y`$ belongs to $`T`$.
+
+A **tree test relative to $`Z`$** is a program $`e\in M`$, total with oracle $`Z`$, defining trees $`T_{i,j}\subseteq2^{\lt M}`$ for $`i,j\in M`$ by
+
+```math
+\sigma\in T_{i,j}
+\quad\Longleftrightarrow\quad
+e^Z(i,j,\sigma)\downarrow=1
+\qquad(\sigma\in M).
+```
+
+For every $`i,d\in M`$, there must be $`\ell\in M`$ such that the set
+
+```math
+A=\bigcup_{j\in[0,d+1)_M}(T_{i,j}\cap2^\ell_M)
+```
+
+is coded in $`M`$ and satisfies
+
+```math
+2^i|A|\leq2^\ell.
+```
+
+The set $`Y`$ is **2-random relative to $`Z`$** if, for every such test, there is $`i\in M`$ with
+
+```math
+(\forall j\in M)\quad\neg(Y\in[T_{i,j}]).
+```
+
+All programs, indices, computation witnesses, and lengths in this definition range over $`M`$. Programs use the formalized oracle-program numbering; [uniform translations to and from oracle multitape Turing machines](#programs-and-universal-finite-sequences) preserve computations. “2-random” without an oracle means relative to $`\varnothing`$.
+
+The equivalent **certificate-test definition** uses a program $`e\in M`$ with oracle $`Z`$. A certificate $`(\sigma,w)`$, with $`\sigma\in2^{\lt M}`$ and $`w\in M`$, is accepted at level $`i\in M`$ if the program never outputs $`0`$ on input $`(i,\sigma,w,s)`$, for any $`s\in M`$. For every $`i,k\in M`$ and every coded prefix-free list $`(\sigma_h)_{h\in[0,k)_M}`$ with coded witnesses $`(w_h)_{h\in[0,k)_M}`$ accepted at level $`i`$, the test must satisfy
+
+```math
+2^i\sum_{h\in[0,k)_M}2^{\ell-|\sigma_h|}\leq2^\ell
+```
+
+for every $`\ell\in M`$ at least as large as the lengths of the listed strings. All lists, sums, and lengths are computed in $`M`$. A set passes the test if some level $`i\in M`$ has no accepted certificate whose string is an initial segment of the set. In a model of $`\mathsf{RCA}_0`$, passing every certificate test is equivalent to passing every tree test; this holds for both program presentations.
+
+### First-order theories
+
 Let $`\mathrm{Cn}`$ denote deductive closure and $`\mathrm{Th}_1`$ the provable first-order consequences of a second-order theory. Define
 
 ```math
@@ -286,7 +390,7 @@ H=\mathrm{Th}_1\bigl(\mathsf{RCA}_0+2\text{-}\mathsf{RAN}\bigr).
 W=\mathrm{Cn}\bigl(I\Sigma_1+\mathsf{WPHP}(\Sigma_2)\bigr).
 ```
 
-The theories $`G`$ and $`H`$ are incomparable.
+The theories $`G`$ and $`H`$ are incomparable. The witnesses are $`\Gamma\in G\setminus H`$, defined below, and $`\mathrm{Sep}_{\varphi_{\mathrm d}}\in H\setminus G`$, for the [diagonal separator formula](#separator-sentences).
 
 `Pigeonhole_Principle.FirstOrderComparison.Ordinary.generalizedPigeonhole_randomness_incomparable_diagonal`
 
@@ -306,9 +410,17 @@ Furthermore,
 \mathrm{Th}_1\bigl(2\text{-}\mathsf{WWKL}_0(1/2)\bigr)=W.
 ```
 
+### One sentence for generalized pigeonhole
+
+Fix the universal $`\Sigma_2`$ formula $`U(p,x,y)`$ used in the formalization. In every $`M\models I\Sigma_1`$, each $`\Sigma_2`$-definable binary relation with number parameters is represented by $`U(p,x,y)`$ for a suitable $`p\in M`$.
+
+The sentence $`\Gamma`$ is the generalized pigeonhole instance for $`U`$: for every $`c\in M`$, there is $`b\in M`$ such that, for every $`p\in M`$, the relation $`U(p,x,y)`$ does not define an injection $`[0,b)_M\to[0,c)_M`$. The bound $`b`$ is chosen before $`p`$. Over $`I\Sigma_1`$, this one sentence is equivalent to the full scheme $`\mathsf{GPHP}(\Sigma_2)`$.
+
 ### Half-measure trees
 
 The theory $`2\text{-}\mathsf{WWKL}_0(1/2)`$ is $`\mathsf{RCA}_0`$ plus the following assertion in a second-order model $`(M,\mathcal S)`$, where $`\mathcal S\subseteq\mathcal P(M)`$. For every $`Z\in\mathcal S`$ and every $`\Delta^0_2(Z)`$ binary tree $`T`$, if, for every $`\ell\in M`$, there is a coded set $`A_\ell`$ of nodes of $`T`$ of length $`\ell`$ with $`2|A_\ell|\geq2^\ell`$, then $`T`$ has a path $`Y\in\mathcal S`$.
+
+Here $`\Delta^0_2(Z)`$ means definable in $`M`$, with number parameters and the predicate $`Z`$, by both a strictly prenex $`\Sigma^0_2(Z)`$ formula and a strictly prenex $`\Pi^0_2(Z)`$ formula.
 
 `Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences`
 
@@ -324,9 +436,27 @@ for every $`j\in M`$, with totality for cofinally many $`j\in M`$. Thus the same
 
 The separator scheme consists of these sentences for all $`\varphi\in\Sigma_2`$. It is implied by $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$. Over $`I\Sigma_1`$, it is equivalent to one fixed instance and implies $`\mathsf{CARD}(\Sigma_2)`$.
 
+The countermodel construction supplies one fixed diagonal formula $`\varphi_{\mathrm d}(u,a,j,z)\in\Sigma_2`$ for which $`\mathrm{Sep}_{\varphi_{\mathrm d}}`$ fails in a countable model of $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$. This is the sentence in $`H\setminus G`$ named in the result table.
+
 ### Amenable random sets
 
-A set $`R\subseteq M`$ is **amenable** if $`R\cap[0,b)_M`$ is coded in $`M`$ for every $`b\in M`$. The expansion result in the table assumes that $`R`$ is amenable and 2-random, with the tests interpreted in $`M`$, and concludes the existence of a second-order domain $`\mathcal S\subseteq\mathcal P(M)`$ satisfying $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$.
+A set $`R\subseteq M`$ is **amenable** if $`R\cap[0,b)_M`$ is coded in $`M`$ for every $`b\in M`$. Every member of the second-order domain of a model of $`\mathsf{RCA}_0`$ is amenable. The expansion result in the table assumes that $`M\models I\Sigma_1`$ and that $`R`$ is amenable and 2-random relative to $`\varnothing`$, using the [tree tests above](#randomness-tests). It concludes the existence of $`\mathcal S\subseteq\mathcal P(M)`$ satisfying $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$.
+
+## Programs and universal finite sequences
+
+The formalized oracle-program numbering has uniform translations to and from oracle multitape Turing machines with a fixed standard number of tapes. These translations preserve computations in every model of $`I\Sigma_1(Z)`$, where induction formulas may use the oracle predicate $`Z\subseteq M`$.
+
+`Pigeonhole_Principle.OracleMultitape.uniform_numbering_equivalence`
+
+The universal finite-sequence result uses this multitape-machine model. In $`M\models\mathsf{PA}`$, the oracle is the internally interpreted halting set
+
+```math
+J_M=\lbrace e\in M\mid e^\varnothing(0)\downarrow=0\rbrace.
+```
+
+Here $`e^\varnothing`$ uses the oracle-program numbering from the randomness tests; the sequence itself is computed by a multitape Turing machine with oracle $`J_M`$.
+
+The program and the parameter-free $`\Sigma_2`$ occurrence formula $`\chi(x)`$ are fixed independently of $`M`$. If its sequence in $`M`$ is $`s`$ and a coded sequence $`t`$ in $`M`$ extends $`s`$, the asserted $`\Sigma_1`$-elementary end extension $`N\models\mathsf{PA}`$ has program sequence exactly $`t`$, computed using $`J_N`$. In $`N`$, $`\chi(x)`$ holds exactly for the values appearing in $`t`$, for $`x\in N`$.
 
 ## Coded product thinning
 
@@ -340,7 +470,9 @@ T_0(x)=x.
 T_{g+1}(x)=2^{4T_g(x)}\qquad(g,x\in M).
 ```
 
-Fix $`d\in M`$ with $`d\geq3`$. For each $`j\in\mathbb N`$ with $`j\lt h`$, let $`\ell_j\in M`$ and let $`V_j\subseteq M`$ be coded with size $`T_\eta(\ell_j)`$. Given a coded family of $`k`$ maps from the product of the pair sets $`[V_j]^2`$ into the 3-element subsets of $`[0,d)_M`$, there are coded $`W_j\subseteq V_j`$ of size $`T_{\eta-12h}(\ell_j)`$ such that every coded clique in the union of the images of the restricted maps has size at most $`3\cdot6^h k`$. The sequences of sets and maps are coded in $`M`$.
+Fix $`d\in M`$ with $`d\geq3`$. For each $`j\in\mathbb N`$ with $`j\lt h`$, let $`\ell_j\in M`$ and let $`V_j\subseteq M`$ be coded with size $`T_\eta(\ell_j)`$. The product $`\prod_{j\lt h}[V_j]^2`$ consists of tuples $`(e_0,\ldots,e_{h-1})`$ with $`e_j\in[V_j]^2`$ for every $`j\lt h`$.
+
+Given a coded family of $`k`$ maps from this product into $`[[0,d)_M]^3`$, there are coded $`W_j\subseteq V_j`$ of size $`T_{\eta-12h}(\ell_j)`$ with the following property. Let $`\mathcal E\subseteq[[0,d)_M]^3`$ be the union of the images of the maps restricted to $`\prod_{j\lt h}[W_j]^2`$. Every **coded clique**, meaning a coded set $`A\subseteq[0,d)_M`$ with $`[A]^3\subseteq\mathcal E`$, has size at most $`3\cdot6^h k`$. The sequences of sets and maps are coded in $`M`$.
 
 ## Build and verify
 
