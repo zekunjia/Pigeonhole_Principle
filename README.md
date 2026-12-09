@@ -19,7 +19,8 @@ In $`\mathsf{FRT}^{2}(\Sigma_{n+1})`$, the number of colors ranges over every po
 
 - Induction implies collection: `FFL.FirstOrder.Arithmetic.BSigma_weakerThan_ISigma` in the bundled Foundation library.
 - Collection implies finite Ramsey and weak pigeonhole: `Pigeonhole_Principle.modelsFRT_of_collection` and `Pigeonhole_Principle.modelsWPHP_of_collection`.
-- The Ramsey reductions to two-color pairs: `Pigeonhole_Principle.ModelsFRT.fixedColors` and `Pigeonhole_Principle.modelsFRTTwoPairs_of_fixedColors`.
+- Finite Ramsey with every positive number of colors implies its two-color version: `Pigeonhole_Principle.ModelsFRT.fixedColors`.
+- Two-color finite Ramsey for triples implies two-color finite Ramsey for pairs: `Pigeonhole_Principle.modelsFRTFixedColors_two_two_of_three_two`.
 - Weak pigeonhole implies generalized pigeonhole, which implies cardinality: `Pigeonhole_Principle.modelsGPHP_of_wphp` and `Pigeonhole_Principle.modelsCARD_of_gphp`.
 
 </details>

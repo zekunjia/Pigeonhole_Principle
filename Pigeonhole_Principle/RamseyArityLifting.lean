@@ -134,4 +134,40 @@ theorem modelsFRTTwoPairs_of_fixedColors {n : ℕ} (r : ℕ)
           (extendPairIndices_bound r hjl hl))).2
       simpa [extendPairIndices] using hh
 
+/-- Convert two-color pair Ramsey from coded sets to coded increasing sequences. -/
+theorem modelsFRTFixedColors_two_of_twoPairs (hI0 : ModelsISigma 0 M ∅) {n : ℕ}
+    (h : ModelsFRTTwoPairs n M) : ModelsFRTFixedColors 2 n M 2 := by
+  have hS : ModelsFRTTwoPairsSequence n M := (modelsFRTTwoPairs_iff_sequence hI0 n).mp @h
+  intro p θ hθ a
+  obtain ⟨b, hb⟩ := hS (p := p) θ hθ a
+  refine ⟨b, fun v hcol ↦ ?_⟩
+  have hpc : PairFormulaColoring θ v b := by
+    intro x y hxy hyb
+    have hmono : StrictMono (![x, y] : Fin 2 → M) := by
+      intro s t hst
+      fin_cases s <;> fin_cases t <;> simp_all
+    have hbd : ∀ t, (![x, y] : Fin 2 → M) t < b := by
+      intro t
+      fin_cases t
+      · exact hxy.trans hyb
+      · exact hyb
+    obtain ⟨i, ⟨hi, hθi⟩, huniq⟩ := hcol ![x, y] hmono hbd
+    refine ⟨i, ⟨hi, ?_⟩, fun j hj ↦ huniq j ⟨hj.1, ?_⟩⟩
+    · rw [append_two] at hθi; exact hθi
+    · rw [append_two]; exact hj.2
+  obtain ⟨c, i, hi, hc, hbound, hinc, hhom⟩ := hb v hpc
+  refine ⟨c, i, hi, hc, hbound, hinc, fun j hj hja ↦ ?_⟩
+  have h01 : j 0 < j 1 := hj (by decide)
+  have hθ' := hhom (j 0) (j 1) h01 (hja 1)
+  have hfun : (fun t ↦ seqAt b c (j t)) = ![seqAt b c (j 0), seqAt b c (j 1)] := by
+    funext t; fin_cases t <;> rfl
+  rw [hfun, append_two]
+  exact hθ'
+
+/-- Two-color finite Ramsey for triples implies two-color finite Ramsey for pairs. -/
+theorem modelsFRTFixedColors_two_two_of_three_two (hI0 : ModelsISigma 0 M ∅) {n : ℕ}
+    (h : ModelsFRTFixedColors 3 n M 2) : ModelsFRTFixedColors 2 n M 2 :=
+  modelsFRTFixedColors_two_of_twoPairs hI0
+    (modelsFRTTwoPairs_of_fixedColors 1 hI0 le_rfl h)
+
 end Pigeonhole_Principle
