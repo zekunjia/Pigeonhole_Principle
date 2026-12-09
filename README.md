@@ -37,7 +37,7 @@ For the displayed sets of sentences $`T,U`$, a solid arrow from $`T`$ to $`U`$ m
 
 The full second-order implication from $`2\text{-}\mathsf{WWKL}_0(1/2)`$ to $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ is [BCWWY, Corollary 3.15][bcwwy], formalized here by `Pigeonhole_Principle.HalfMeasureTrees.halfWWKL_implies_RAN`. Its converse fails, since the first-order consequence sets are already strictly different.
 
-The application of BCWWY's Corollary 3.15 to this [tree-test formulation](#randomness-tests) is justified by [MeasureConventions.lean](Pigeonhole_Principle/MeasureConventions.lean). In every model $`(M,\mathcal S)\models\mathsf{RCA}_0`$ and for $`Y,Z\in\mathcal S`$, `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_implies_source` proves that Avigad–Dean–Rute 2-randomness of $`Y`$ relative to $`Z`$ implies tree-test 2-randomness. The underlying test translation is `Pigeonhole_Principle.HalfMeasureTrees.ADR.measure_conventions`.
+The application of BCWWY's Corollary 3.15 to this [tree-test formulation](#randomness-tests) is justified by [MeasureConventions.lean](Pigeonhole_Principle/MeasureConventions.lean). In every model $`(M,\mathcal S)\models\mathsf{RCA}_0`$ and for $`Y,Z\in\mathcal S`$, `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_implies_source` proves that [Avigad–Dean–Rute (ADR) 2-randomness][adr] of $`Y`$ relative to $`Z`$ implies tree-test 2-randomness. The underlying test translation is `Pigeonhole_Principle.HalfMeasureTrees.ADR.measure_conventions`.
 
 
 ## Main results
@@ -70,7 +70,7 @@ Fix $`n\in\mathbb N`$ with $`n\geq1`$ and $`M\models I\Sigma_n`$. See [witness s
 
 | Result | Lean declaration |
 | --- | --- |
-| $`M\models\mathsf{WPHP}(\Sigma_{n+1})`$ if and only if every total $`\Pi_n`$ witness system is concentrated. Equivalently, each nonempty total system has a witness bound covering more than half its coded domain. | `Pigeonhole_Principle.weakPigeonhole_iff_weighted_and_unit_concentration` |
+| $`M\models\mathsf{WPHP}(\Sigma_{n+1})`$ if and only if every total $`\Pi_n`$ witness system is concentrated. Equivalently, each nonempty total system has a witness bound covering more than half its coded domain. | `Pigeonhole_Principle.weakPigeonhole_iff_weighted_and_unit_concentration`; `Pigeonhole_Principle.allTotalConcentrated_iff_allTotalRowConcentrated` |
 | If $`M`$ is countable, a $`\Pi_n`$ witness system is concentrated if and only if it remains total in some $`\Sigma_{n+1}`$-elementary extension satisfying $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$.[^concentration-formulation] | `Pigeonhole_Principle.concentration_iff_preservable_in_weakPigeonhole_extension` |
 | For countable $`M`$, there is a [chain](#chains-preserving-concentration) of countable cofinal $`\Sigma_{n+1}`$-elementary extensions whose union satisfies $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ and leaves any prescribed countable family of cuts of $`M`$ unfilled. Every concentrated system in any stage stays concentrated in every later stage and in the union. | `Pigeonhole_Principle.concentration_iff_preservable_in_weakPigeonhole_extension` |
 | If $`M`$ is countable, one countable cofinal $`\Sigma_{n+1}`$-elementary extension $`K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ preserves every concentrated system and leaves any prescribed countable family of cuts unfilled. A $`\Pi_{n+2}`$ sentence with parameters in $`M`$ holds in $`K`$ exactly when it holds in some $`\Sigma_{n+1}`$-elementary extension satisfying $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$. See [simultaneous preservation and universality](#simultaneous-preservation-and-universality). | `Pigeonhole_Principle.concentration_and_universal_weakPigeonhole_extension` |
@@ -421,6 +421,8 @@ The set $`Y`$ is **2-random relative to $`Z`$** if, for every such test, there i
 
 All programs, indices, computation witnesses, and lengths in this definition range over $`M`$. Programs use the formalized oracle-program numbering; [uniform translations to and from oracle multitape Turing machines](#programs-and-universal-finite-sequences) preserve computations. “2-random” without an oracle means relative to $`\varnothing`$.
 
+Following [Avigad–Dean–Rute (ADR), §3, immediately before Proposition 3.6][adr], $`Y`$ is **ADR 2-random relative to $`Z`$** if every sequence $`(A_i)_{i\in M}`$ of $`\Sigma^0_2(Z)`$ classes with uniformly $`Z`$-computable presentations and $`\mu(A_i)\leq2^{-i}`$ has some $`i\in M`$ with $`Y\notin A_i`$, where measure is interpreted through strict $`\Pi^0_2(Z)`$ presentations of the complements (Lean: `Pigeonhole_Principle.HalfMeasureTrees.ADR.Random`).
+
 The equivalent **certificate-test definition** uses a program $`e\in M`$ with oracle $`Z`$. A certificate $`(\sigma,w)`$, with $`\sigma\in2^{\lt M}`$ and $`w\in M`$, is accepted at level $`i\in M`$ if the program never outputs $`0`$ on input $`(i,\sigma,w,s)`$, for any $`s\in M`$. For every $`i,k\in M`$ and every coded prefix-free list $`(\sigma_h)_{h\in[0,k)_M}`$ with coded witnesses $`(w_h)_{h\in[0,k)_M}`$ accepted at level $`i`$, the test must satisfy
 
 ```math
@@ -567,6 +569,7 @@ import Pigeonhole_Principle
 
 ## References
 
+- **Avigad–Dean–Rute (ADR).** Jeremy Avigad, Edward T. Dean, and Jason Rute. “Algorithmic randomness, reverse mathematics, and the dominated convergence theorem.” *Annals of Pure and Applied Logic* 163(12) (2012), 1854–1864. [doi:10.1016/j.apal.2012.05.010](https://doi.org/10.1016/j.apal.2012.05.010). [arXiv:1106.0775v3](https://arxiv.org/abs/1106.0775v3). See §3, the definition immediately before Proposition 3.6.
 - **BCWWY.** David Belanger, C. T. Chong, Wei Wang, Tin Lok Wong, and Yue Yang. “Where pigeonhole principles meet König lemmas.” *Transactions of the American Mathematical Society* 374(11) (2021), 8275–8303. [arXiv:1912.03487v1](https://arxiv.org/abs/1912.03487v1), submitted 7 December 2019. Numbered results and definitions cited here follow arXiv v1; see Definitions 2.5 and 3.1, Theorem 2.3, Corollary 3.15, and Theorem 4.1.
 - **Dimitracopoulos–Paris.** C. Dimitracopoulos and J. Paris. “The Pigeonhole Principle and Fragments of Arithmetic.” *Zeitschrift für mathematische Logik und Grundlagen der Mathematik* 32 (1986), 73–80. [doi:10.1002/malq.19860320109](https://doi.org/10.1002/malq.19860320109).
 - **Erdős–Rado.** P. Erdős and R. Rado. “Combinatorial Theorems on Classifications of Subsets of a Given Set.” *Proceedings of the London Mathematical Society*, Series 3, 2(1) (1952), 417–439. [doi:10.1112/plms/s3-2.1.417](https://doi.org/10.1112/plms/s3-2.1.417). See Theorem 1 and its proof, pp. 420–423.
@@ -577,6 +580,7 @@ import Pigeonhole_Principle
 - **Paris–Kirby.** J. B. Paris and L. A. S. Kirby. “Σₙ-Collection Schemas in Arithmetic.” In *Logic Colloquium ’77*, *Studies in Logic and the Foundations of Mathematics* 96, North-Holland, 1978, 199–209. [doi:10.1016/S0049-237X(08)72003-2](https://doi.org/10.1016/S0049-237X(08)72003-2).
 - **Wang.** Wei Wang. “Finite Combinatorics and Fragments of Arithmetic.” [arXiv:2506.17943v2](https://arxiv.org/abs/2506.17943v2), first posted 2025; revised 2026. See §2, Proposition 3.1(2), (3), (5), and Corollary 5.4.
 
+[adr]: https://arxiv.org/html/1106.0775v3#S3
 [bcwwy]: https://arxiv.org/html/1912.03487v1
 [erdos-rado]: https://www.cs.umd.edu/~gasarch/TOPICS/canramsey/ErdosRado2.pdf
 [erdos-szekeres]: https://www.numdam.org/article/CM_1935__2__463_0.pdf
