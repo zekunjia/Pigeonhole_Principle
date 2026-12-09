@@ -77,7 +77,7 @@ The theories $`C,G,H,W`$ and the separator sentences $`\mathrm{Sep}_\varphi`$ ar
 
 ## Notation and principles
 
-Let $`m,r\in\mathbb N`$ with $`m,r\geq1`$, and let $`M`$ be a model of arithmetic. For second-order principles, use $`(M,\mathcal S)`$ with $`\mathcal S\subseteq\mathcal P(M)`$. In $`\mathsf{FRT}^r_k`$, $`k\in M`$ and $`k>0`$. Formula classes are strictly prenex, and parameters are finite tuples from $`M`$.
+Let $`m,r\in\mathbb N`$ with $`m,r\geq1`$, and let $`M`$ be a model of arithmetic. For second-order principles, use $`(M,\mathcal S)`$ with $`\mathcal S\subseteq\mathcal P(M)`$. In $`\mathsf{FRT}^r_k`$, $`k\in M`$ and $`k>0`$.
 
 | Notation | Meaning |
 | --- | --- |
