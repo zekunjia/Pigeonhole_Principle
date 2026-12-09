@@ -17,7 +17,7 @@ In $`\mathsf{FRT}^{2}(\Sigma_{n+1})`$, the number of colors ranges over every po
 <details>
 <summary>Lean declarations for the implications</summary>
 
-- Induction implies collection: `FFL.FirstOrder.Arithmetic.BSigma_weakerThan_ISigma` in the bundled Foundation library.
+- Induction implies collection: `FFL.FirstOrder.Arithmetic.BSigma_weakerThan_ISigma`, for the bundled Foundation library's `FFL.FirstOrder.Arithmetic.ISigma` and `FFL.FirstOrder.Arithmetic.BSigma` theories. The remaining implication declarations use this project's arithmetic syntax and schemes.
 - Collection implies finite Ramsey and weak pigeonhole: `Pigeonhole_Principle.modelsFRT_of_collection` and `Pigeonhole_Principle.modelsWPHP_of_collection`.
 - Finite Ramsey with every positive number of colors implies its two-color version: `Pigeonhole_Principle.ModelsFRT.fixedColors`.
 - Two-color finite Ramsey for triples implies two-color finite Ramsey for pairs: `Pigeonhole_Principle.modelsFRTFixedColors_two_two_of_three_two`.
@@ -48,10 +48,12 @@ Fix $`n\in\mathbb N`$ with $`n\geq1`$.
 
 | Statement | Lean declaration |
 | --- | --- |
-| There is a countable $`K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})+\neg\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$. There are a $`\Sigma_{n+1}`$ formula $`\theta`$ and a nonstandard $`a\in K`$ such that, for every $`b\in K`$, there is $`p\in K`$ for which $`\theta_p`$ defines a transitive two-coloring of the pairs from $`[0,b)_K`$ with no coded homogeneous set of size $`a`$. | `Pigeonhole_Principle.exists_weakPigeonhole_without_pairRamsey_fixed_sequence` |
-| There is a countable $`K\models I\Sigma_n+\mathsf{FRT}^{2}(\Sigma_{n+1})+\neg\mathsf{FRT}^{3}_{2}(\Sigma_{n+1})`$. There are a $`\Sigma_{n+1}`$ formula $`\theta`$ and $`a\in K`$ such that, for every $`b\in K`$, there is $`p\in K`$ for which $`\theta_p`$ defines a two-coloring of the triples from $`[0,b)_K`$ with no coded homogeneous set of size $`a`$. | `Pigeonhole_Principle.exists_pairRamsey_without_tripleRamsey_fixed_formula` |
+| There is a countable $`K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})+\neg\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$. There are a $`\Sigma_{n+1}`$ formula $`\theta`$ and a nonstandard $`a\in K`$ such that, for every $`b\in K`$, there is $`p\in K`$ for which $`\theta_p`$ defines a transitive two-coloring of the pairs from $`[0,b)_K`$ with no coded homogeneous set of size $`a`$.[^ramsey-formulations] | `Pigeonhole_Principle.exists_weakPigeonhole_without_pairRamsey_fixed_sequence` |
+| There is a countable $`K\models I\Sigma_n+\mathsf{FRT}^{2}(\Sigma_{n+1})+\neg\mathsf{FRT}^{3}_{2}(\Sigma_{n+1})`$. There are a $`\Sigma_{n+1}`$ formula $`\theta`$ and $`a\in K`$ such that, for every $`b\in K`$, there is $`p\in K`$ for which $`\theta_p`$ defines a two-coloring of the triples from $`[0,b)_K`$ with no coded homogeneous set of size $`a`$.[^ramsey-formulations] | `Pigeonhole_Principle.exists_pairRamsey_without_tripleRamsey_fixed_formula` |
 | For every $`r\in\mathbb N`$ with $`r\geq1`$, $`I\Sigma_n\vdash\mathsf{FRT}^{r}(\Sigma_n)`$. | `Pigeonhole_Principle.FoundationBridge.induction_proves_finiteRamsey` |
-| In every $`M\models I\Sigma_n`$, for $`a,k\in M`$ with $`a,k\geq1`$ and $`r\in\mathbb N`$ with $`r\geq1`$, the [Erdős–Rado bound](#explicit-ramsey-bounds) $`E_r(a,k)`$ suffices for every $`\Sigma_n`$-definable $`k`$-coloring of $`r`$-element subsets. For two-colorings of pairs, the bound $`\binom{2a-2}{a-1}`$ suffices. | `Pigeonhole_Principle.FoundationBridge.induction_proves_erdosRado_bound`; `Pigeonhole_Principle.FoundationBridge.induction_proves_binomial_pair_bound` |
+| For every $`r\in\mathbb N`$ with $`r\geq1`$, $`I\Sigma_n`$ proves that the [Erdős–Rado bound](#explicit-ramsey-bounds) $`E_r(a,k)`$ suffices for every $`\Sigma_n`$-definable $`k`$-coloring of $`r`$-element subsets, for all positive $`a,k`$. It also proves that $`\binom{2a-2}{a-1}`$ suffices for two-colorings of pairs. | `Pigeonhole_Principle.FoundationBridge.induction_proves_erdosRado_bound`; `Pigeonhole_Principle.FoundationBridge.induction_proves_binomial_pair_bound` |
+
+[^ramsey-formulations]: The two separation declarations use coded increasing homogeneous sequences. Coded sets admit such enumerations by `Pigeonhole_Principle.exists_coded_enumeration`; for pairs, see `Pigeonhole_Principle.PairFormulaHomogeneousMask.exists_sequence`. The pairs-specific Ramsey formulation agrees with the sequence and general fixed-color formulations by `Pigeonhole_Principle.modelsFRTTwoPairs_iff_sequence`, `Pigeonhole_Principle.modelsFRTFixedColors_two_of_twoPairs`, and `Pigeonhole_Principle.modelsFRTTwoPairs_of_fixedColors` (with `r = 0` and `k = 2` in the last lemma).
 
 #### Ordinary-language versions
 
@@ -67,14 +69,16 @@ Fix $`n\in\mathbb N`$ with $`n\geq1`$ and $`M\models I\Sigma_n`$. See [witness s
 | Result | Lean declaration |
 | --- | --- |
 | $`M\models\mathsf{WPHP}(\Sigma_{n+1})`$ if and only if every total $`\Pi_n`$ witness system is concentrated. Equivalently, each nonempty total system has a witness bound covering more than half its coded domain. | `Pigeonhole_Principle.weakPigeonhole_iff_weighted_and_unit_concentration` |
-| If $`M`$ is countable, a $`\Pi_n`$ witness system is concentrated if and only if it remains total in some $`\Sigma_{n+1}`$-elementary extension satisfying $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$. | `Pigeonhole_Principle.concentration_iff_preservable_in_weakPigeonhole_extension` |
+| If $`M`$ is countable, a $`\Pi_n`$ witness system is concentrated if and only if it remains total in some $`\Sigma_{n+1}`$-elementary extension satisfying $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$.[^concentration-formulation] | `Pigeonhole_Principle.concentration_iff_preservable_in_weakPigeonhole_extension` |
 | For countable $`M`$, there is a [chain](#chains-preserving-concentration) of countable cofinal $`\Sigma_{n+1}`$-elementary extensions whose union satisfies $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ and leaves any prescribed countable family of cuts of $`M`$ unfilled. Every concentrated system in any stage stays concentrated in every later stage and in the union. | `Pigeonhole_Principle.concentration_iff_preservable_in_weakPigeonhole_extension` |
 | If $`M`$ is countable, one countable cofinal $`\Sigma_{n+1}`$-elementary extension $`K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ preserves every concentrated system and leaves any prescribed countable family of cuts unfilled. A $`\Pi_{n+2}`$ sentence with parameters in $`M`$ holds in $`K`$ exactly when it holds in some $`\Sigma_{n+1}`$-elementary extension satisfying $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$. See [simultaneous preservation and universality](#simultaneous-preservation-and-universality). | `Pigeonhole_Principle.concentration_and_universal_weakPigeonhole_extension` |
-| For countable $`M`$, a countable cofinal universal extension $`K`$ has a [definable criterion](#definable-criterion-and-dual-universality) $`\mathrm{HC}_{\rho}\in\Pi_{n+2}`$ for totality of each $`\Pi_n`$ witness relation. A $`\Sigma_{n+2}`$ formula with parameters in $`M`$ holds in $`K`$ exactly when it holds in every $`\Sigma_{n+1}`$-elementary $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ extension. Failure of $`\mathrm{HC}_{\rho}`$ gives one positive bound in $`M`$ below which every such extension has an unwitnessed input. Prescribed countably many cuts can be left unfilled. | `Pigeonhole_Principle.exists_pi_universal_weakPigeonhole_extension` |
+| For countable $`M`$, there is a countable cofinal $`\Sigma_{n+1}`$-elementary extension $`K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ with the [definable criterion and dual universality](#definable-criterion-and-dual-universality) described below: $`\mathrm{HC}_{\rho}\in\Pi_{n+2}`$ characterizes totality of each $`\Pi_n`$ witness relation in $`K`$. A $`\Sigma_{n+2}`$ formula with parameters in $`M`$ holds in $`K`$ exactly when it holds in every $`\Sigma_{n+1}`$-elementary $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ extension. Failure of $`\mathrm{HC}_{\rho}`$ gives one positive bound in $`M`$ below which every such extension has an unwitnessed input. Prescribed countably many cuts can be left unfilled. | `Pigeonhole_Principle.exists_pi_universal_weakPigeonhole_extension` |
 | For each $`\rho\in\Pi_n`$, one formula $`\theta\in\Sigma_{n+1}`$ works in every $`M\models I\Sigma_n`$: if every witness bound leaves at least half of a positive weight $`V\in M`$ unwitnessed in a total system based on $`\rho`$, then an instance of $`\theta`$ defines $`[0,2h)_M\to[0,h)_M`$ injectively, where $`h=\lfloor V/2\rfloor\in M`$ and $`h\geq1`$. See [the uniform injection](#a-uniform-injection-from-failure-of-half-concentration). | `Pigeonhole_Principle.exists_uniform_injection_of_half_concentration_failure` |
 | If $`M`$ is countable, a $`\Pi_n`$-presented two-coloring of pairs and an excluded homogeneous size $`a\in M`$, $`a\geq2`$, are [preservable](#preservation-of-colorings) in a $`\Sigma_{n+1}`$-elementary $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ extension if and only if the color and opposite-color witness systems are concentrated. | `Pigeonhole_Principle.concentrated_iff_coloring_preservable` |
 | For countable $`M`$, any family of such colorings with concentrated witness systems can be preserved in one countable cofinal $`\Sigma_{n+1}`$-elementary $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ extension, leaving any prescribed countable family of cuts unfilled. | `Pigeonhole_Principle.exists_extension_preserving_colorings` |
 | If $`M`$ is countable, it has a countable cofinal $`\Sigma_{n+1}`$-elementary extension $`K\models I\Sigma_n+B\Sigma_{n+1}`$. This $`K`$ also satisfies $`\mathsf{WPHP}(\Sigma_{n+1})`$ and $`\mathsf{FRT}^{r}(\Sigma_{n+1})`$ for every $`r\in\mathbb N`$, $`r\geq1`$. A witness system from $`M`$ is total in $`K`$ exactly when all its inputs have witnesses below one bound in $`M`$. See [collection extensions](#collection-extensions). | `Pigeonhole_Principle.exists_collection_extension_with_bounded_witness_criterion` |
+
+[^concentration-formulation]: The one-system equivalence is the singleton-family case of the cited theorem, using `Pigeonhole_Principle.WitnessSystem.halfConcentrated_iff_concentrated` to pass from half-concentration to concentration.
 
 ### Pigeonhole and collection characterizations
 
@@ -152,7 +156,7 @@ E_1(a,k)=k(a-1)+1.
 E_{r+1}(a,k)=(E_r(a,k)+1)k^{\binom{E_r(a,k)}{r}}.
 ```
 
-Every $`\Sigma_n`$-definable $`k`$-coloring of the $`r`$-element subsets of $`[0,E_r(a,k))_M`$ has a coded homogeneous set of size $`a`$. For two-colorings of pairs, $`I\Sigma_n`$ also proves the bound $`b\in M`$ given by
+$`I\Sigma_n`$ proves that every $`\Sigma_n`$-definable $`k`$-coloring of the $`r`$-element subsets of $`[0,E_r(a,k))_M`$ has a coded homogeneous set of size $`a`$. For two-colorings of pairs, $`I\Sigma_n`$ also proves the bound $`b\in M`$ given by
 
 ```math
 b=\binom{2a-2}{a-1}.
@@ -436,6 +440,8 @@ H=\mathrm{Th}_1\bigl(\mathsf{RCA}_0+2\text{-}\mathsf{RAN}\bigr).
 W=\mathrm{Cn}\bigl(I\Sigma_1+\mathsf{WPHP}(\Sigma_2)\bigr).
 ```
 
+In these definitions, the schemes for $`C,G,W`$ use strictly prenex $`\Sigma_2`$ formulas in the language with $`2^x`$. Lean translates the displayed theories into $`\lbrace0,1,+,\cdot,\leq\rbrace`$, with the ordinary $`I\Sigma_1`$ base, using `Pigeonhole_Principle.OrdinaryRelative.ordinaryFirstOrderTheory`, and takes their ordinary first-order consequences. The translation preserves provability by `Pigeonhole_Principle.OrdinaryHenkinBridge.calculusProvable_firstOrder_iff`.
+
 The theories $`G`$ and $`H`$ are incomparable. The witnesses are $`\Gamma\in G\setminus H`$, defined below, and $`\mathrm{Sep}_{\varphi_{\mathrm d}}\in H\setminus G`$, for the [diagonal separator formula](#separator-sentences).
 
 `Pigeonhole_Principle.FirstOrderComparison.Ordinary.generalizedPigeonhole_randomness_incomparable_diagonal`
@@ -472,7 +478,7 @@ Here $`\Delta^0_2(Z)`$ means definable in $`M`$, with number parameters and the 
 
 ### Separator sentences
 
-For a formula $`\varphi(u,a,j,z)\in\Sigma_2`$, the sentence $`\mathrm{Sep}_\varphi`$ states that there is no parameter $`z\in M`$ for which $`\varphi(u,a,j,z)`$ defines a partial injection
+For a strictly prenex $`\Sigma_2`$ formula $`\varphi(u,a,j,z)`$ in the language with $`2^x`$, the sentence $`\mathrm{Sep}_\varphi`$ states that there is no parameter $`z\in M`$ for which $`\varphi(u,a,j,z)`$ defines a partial injection
 
 ```math
 [0,2^{2j+1})_M\rightharpoonup[0,2^j)_M
@@ -480,17 +486,21 @@ For a formula $`\varphi(u,a,j,z)\in\Sigma_2`$, the sentence $`\mathrm{Sep}_\varp
 
 for every $`j\in M`$, with totality for cofinally many $`j\in M`$. Thus the same $`z`$ is used for all $`j`$, and for every $`i\in M`$ there would be some $`j\in M`$, $`j\geq i`$, at which the partial injection is total. Here $`u\in[0,2^{2j+1})_M`$ and $`a\in[0,2^j)_M`$.
 
+In ordinary-language consequence statements, $`\mathrm{Sep}_\varphi`$ denotes the translation of the complete separator sentence, `Pigeonhole_Principle.OrdinaryRelative.ordinarySeparatorSentence φ`; its interpretation over $`I\Sigma_1`$ is given by `Pigeonhole_Principle.OrdinaryRelative.holds_ordinarySeparatorSentence`.
+
 The separator scheme consists of these sentences for all $`\varphi\in\Sigma_2`$. It is implied by $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$. Over $`I\Sigma_1`$, it is equivalent to one fixed instance and implies $`\mathsf{CARD}(\Sigma_2)`$.
 
 The countermodel construction supplies one fixed diagonal formula $`\varphi_{\mathrm d}(u,a,j,z)\in\Sigma_2`$ for which $`\mathrm{Sep}_{\varphi_{\mathrm d}}`$ fails in a countable model of $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$. This is the sentence in $`H\setminus G`$ named in the result table.
 
 The formula $`\varphi_{\mathrm d}`$ is obtained from the fixed parameter-free $`\Sigma_2`$ occurrence formula $`\chi`$ of a [universal finite sequence](#programs-and-universal-finite-sequences). In every $`M\models I\Sigma_1`$, for $`u,a,j,z\in M`$, $`\varphi_{\mathrm d}(u,a,j,z)`$ holds exactly when $`\chi(\langle z,\langle j,\langle u,a\rangle\rangle\rangle)`$ holds, where the brackets denote the arithmetic pairing function.
 
-`Pigeonhole_Principle.SeparatorDiagonal.formula_iff`
+`Pigeonhole_Principle.SeparatorDiagonal.formula_iff`; `Pigeonhole_Principle.SeparatorDiagonal.diagonalOccurrence_program`
 
 ### Amenable random sets
 
 A set $`R\subseteq M`$ is **amenable** if $`R\cap[0,b)_M`$ is coded in $`M`$ for every $`b\in M`$. Every member of the second-order domain of a model of $`\mathsf{RCA}_0`$ is amenable. The expansion result in the table assumes that $`M\models I\Sigma_1`$ and that $`R`$ is amenable and 2-random relative to $`\varnothing`$, using the [tree tests above](#randomness-tests). It concludes the existence of $`\mathcal S\subseteq\mathcal P(M)`$ satisfying $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$.
+
+The cited expansion theorems use oracle multitape tree tests. For the empty oracle, `Pigeonhole_Principle.OracleMultitape.sourceRandom_iff_certificate` and `Pigeonhole_Principle.Randomness.rand_iff_sourceRandom` identify their randomness hypothesis with the program-numbered tree-test definition above; `Pigeonhole_Principle.OracleMultitape.modelsRAN_iff_arithmetic` identifies their conclusions.
 
 ## Programs and universal finite sequences
 
