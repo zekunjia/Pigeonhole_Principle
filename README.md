@@ -32,9 +32,9 @@ Fix $`n\in\mathbb N`$ with $`n\geq1`$ and $`M\models I\Sigma_n`$. See [witness s
 | --- | --- |
 | $`M\models\mathsf{WPHP}(\Sigma_{n+1})`$ if and only if every total $`\Pi_n`$ witness system is concentrated. Equivalently, each nonempty total system has a witness bound covering more than half its coded domain. | `Pigeonhole_Principle.weakPigeonhole_iff_weighted_and_unit_concentration` |
 | If $`M`$ is countable, a $`\Pi_n`$ witness system is concentrated if and only if it remains total in some $`\Sigma_{n+1}`$-elementary extension satisfying $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$. | `Pigeonhole_Principle.concentration_iff_preservable_in_weakPigeonhole_extension` |
-| For countable $`M`$, there is a [chain of countable cofinal $`\Sigma_{n+1}`$-elementary extensions](#chains-preserving-concentration) whose union satisfies $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ and leaves any prescribed countable family of cuts of $`M`$ unfilled. Every concentrated system in any stage stays concentrated in every later stage and in the union. | `Pigeonhole_Principle.concentration_iff_preservable_in_weakPigeonhole_extension` |
+| For countable $`M`$, there is a [chain](#chains-preserving-concentration) of countable cofinal $`\Sigma_{n+1}`$-elementary extensions whose union satisfies $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ and leaves any prescribed countable family of cuts of $`M`$ unfilled. Every concentrated system in any stage stays concentrated in every later stage and in the union. | `Pigeonhole_Principle.concentration_iff_preservable_in_weakPigeonhole_extension` |
 | If $`M`$ is countable, one countable cofinal $`\Sigma_{n+1}`$-elementary extension $`K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ preserves every concentrated system and leaves any prescribed countable family of cuts unfilled. A $`\Pi_{n+2}`$ sentence with parameters in $`M`$ holds in $`K`$ exactly when it holds in some $`\Sigma_{n+1}`$-elementary extension satisfying $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$. See [simultaneous preservation and universality](#simultaneous-preservation-and-universality). | `Pigeonhole_Principle.concentration_and_universal_weakPigeonhole_extension` |
-| For countable $`M`$, a countable cofinal universal extension $`K`$ has a [definable criterion $`\mathrm{HC}_{\rho}\in\Pi_{n+2}`$](#definable-criterion-and-dual-universality) for totality of each $`\Pi_n`$ witness relation. A $`\Sigma_{n+2}`$ formula with parameters in $`M`$ holds in $`K`$ exactly when it holds in every $`\Sigma_{n+1}`$-elementary $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ extension. Failure of $`\mathrm{HC}_{\rho}`$ gives one positive bound in $`M`$ below which every such extension has an unwitnessed input. Prescribed countably many cuts can be left unfilled. | `Pigeonhole_Principle.exists_pi_universal_weakPigeonhole_extension` |
+| For countable $`M`$, a countable cofinal universal extension $`K`$ has a [definable criterion](#definable-criterion-and-dual-universality) $`\mathrm{HC}_{\rho}\in\Pi_{n+2}`$ for totality of each $`\Pi_n`$ witness relation. A $`\Sigma_{n+2}`$ formula with parameters in $`M`$ holds in $`K`$ exactly when it holds in every $`\Sigma_{n+1}`$-elementary $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ extension. Failure of $`\mathrm{HC}_{\rho}`$ gives one positive bound in $`M`$ below which every such extension has an unwitnessed input. Prescribed countably many cuts can be left unfilled. | `Pigeonhole_Principle.exists_pi_universal_weakPigeonhole_extension` |
 | For each $`\rho\in\Pi_n`$, one formula $`\theta\in\Sigma_{n+1}`$ works in every $`M\models I\Sigma_n`$: if every witness bound leaves at least half of a positive weight $`V\in M`$ unwitnessed in a total system based on $`\rho`$, then an instance of $`\theta`$ defines $`[0,2h)_M\to[0,h)_M`$ injectively, where $`h=\lfloor V/2\rfloor\in M`$ and $`h\geq1`$. See [the uniform injection](#a-uniform-injection-from-failure-of-half-concentration). | `Pigeonhole_Principle.exists_uniform_injection_of_half_concentration_failure` |
 | If $`M`$ is countable, a $`\Pi_n`$-presented two-coloring of pairs and an excluded homogeneous size $`a\in M`$, $`a\geq2`$, are [preservable](#preservation-of-colorings) in a $`\Sigma_{n+1}`$-elementary $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ extension if and only if the color and opposite-color witness systems are concentrated. | `Pigeonhole_Principle.concentrated_iff_coloring_preservable` |
 | For countable $`M`$, any family of such colorings with concentrated witness systems can be preserved in one countable cofinal $`\Sigma_{n+1}`$-elementary $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ extension, leaving any prescribed countable family of cuts unfilled. | `Pigeonhole_Principle.exists_extension_preserving_colorings` |
@@ -55,7 +55,7 @@ Fix $`n\in\mathbb N`$ with $`n\geq1`$ and $`M\models I\Sigma_n`$. In the rows in
 
 ### Relative 2-randomness and first-order theories
 
-The [randomness tests](#randomness-tests), [sentence $`\Gamma`$](#one-sentence-for-generalized-pigeonhole), theories $`C,G,H,W`$, and separator sentences $`\mathrm{Sep}_\varphi`$ are defined in [first-order consequences of randomness](#first-order-consequences-of-randomness). Inclusions here compare provable first-order consequences.
+The [randomness tests](#randomness-tests), the [generalized pigeonhole sentence](#one-sentence-for-generalized-pigeonhole) $`\Gamma`$, the theories $`C,G,H,W`$, and the separator sentences $`\mathrm{Sep}_\varphi`$ are defined in [first-order consequences of randomness](#first-order-consequences-of-randomness). Inclusions here compare provable first-order consequences.
 
 | Result | Lean declaration |
 | --- | --- |
@@ -86,18 +86,18 @@ For $`m\in\mathbb N`$, the formula classes are **strictly prenex**. The classes 
 
 A **coded set** $`X\subseteq[0,b)_M`$, where $`b\in M`$, is represented by the binary digits of a code $`c\in M`$ with $`c\lt2^b`$. Coded sequences and functions are represented by numerical tables in $`M`$. Their lengths and cardinalities are computed in $`M`$ and may be nonstandard.
 
-In the following table, $`m,r\in\mathbb N`$ satisfy $`m,r\geq1`$. For second-order principles, use $`(M,\mathcal S)`$ with $`\mathcal S\subseteq\mathcal P(M)`$. In $`\mathsf{FRT}^r_k`$, $`k\in M`$ and $`k>0`$.
+In the following table, $`m,r\in\mathbb N`$ satisfy $`m,r\geq1`$. For second-order principles, use $`(M,\mathcal S)`$ with $`\mathcal S\subseteq\mathcal P(M)`$. In $`\mathsf{FRT}^r_k`$, $`k\in M`$ and $`k\gt0`$.
 
 | Notation | Meaning |
 | --- | --- |
-| $`\mathsf{WPHP}(\Sigma_m)`$ (weak pigeonhole principle for $`\Sigma_m`$ formulas) | For every $`b\in M`$ with $`b>0`$, no $`\Sigma_m`$ formula with parameters defines an injection $`[0,2b)_M\to[0,b)_M`$. |
+| $`\mathsf{WPHP}(\Sigma_m)`$ (weak pigeonhole principle for $`\Sigma_m`$ formulas) | For every $`b\in M`$ with $`b\gt0`$, no $`\Sigma_m`$ formula with parameters defines an injection $`[0,2b)_M\to[0,b)_M`$. |
 | $`\mathsf{GPHP}(\Sigma_m)`$ (generalized pigeonhole principle for $`\Sigma_m`$ formulas) | For every $`\Sigma_m`$ formula $`\theta`$ and every $`c\in M`$, there is $`b\in M`$ such that no parameter instance of $`\theta`$ defines an injection $`[0,b)_M\to[0,c)_M`$. |
 | $`\mathsf{CARD}(\Sigma_m)`$ (cardinality principle for $`\Sigma_m`$ formulas) | For every $`c\in M`$, no $`\Sigma_m`$ formula with parameters defines an injection from all of $`M`$ into $`[0,c)_M`$. |
 | $`\mathsf{FRT}^{r}_{k}(\Sigma_m)`$ (finite Ramsey principle for $`\Sigma_m`$ formulas, arity $`r`$, and $`k`$ colors) | For every $`\Sigma_m`$ formula $`\theta`$ and every $`a\in M`$, there is $`b\in M`$ such that every parameter instance of $`\theta`$ defining a $`k`$-coloring of the $`r`$-element subsets of $`[0,b)_M`$ has a coded homogeneous set of size $`a`$. |
 | $`\mathsf{FRT}^{r}(\Sigma_m)`$ | $`\mathsf{FRT}^{r}_{k}(\Sigma_m)`$ for every positive $`k\in M`$. |
 | $`I\Sigma_m`$ | Induction for $`\Sigma_m`$ formulas with parameters. |
 | $`B\Sigma_m`$ | Collection for $`\Sigma_m`$ formulas with parameters. |
-| $`2\text{-}\mathsf{RAN}`$ (relative 2-randomness principle) | For every $`Z\in\mathcal S`$, there is $`Y\in\mathcal S`$ that is [2-random relative to $`Z`$](#randomness-tests): every relative tree test has a level $`i\in M`$ such that $`Y`$ is a path through none of its trees $`T_{i,j}`$, $`j\in M`$. |
+| $`2\text{-}\mathsf{RAN}`$ (relative 2-randomness principle) | For every $`Z\in\mathcal S`$, there is $`Y\in\mathcal S`$ that is [2-random](#randomness-tests) relative to $`Z`$: every relative tree test has a level $`i\in M`$ such that $`Y`$ is a path through none of its trees $`T_{i,j}`$, $`j\in M`$. |
 | $`2\text{-}\mathsf{WWKL}_0(1/2)`$ | $`\mathsf{RCA}_0`$ plus the assertion that, for every $`Z\in\mathcal S`$, every $`\Delta^0_2(Z)`$ binary tree satisfying the [half-measure condition](#half-measure-trees) has a path in $`\mathcal S`$. |
 
 The underlying development uses the language $`\lbrace 0,1,+,\cdot,x\mapsto2^x,\leq\rbrace`$. The ordinary-language Ramsey variants use $`\lbrace 0,1,+,\cdot,\lt\rbrace`$. The comparisons of $`C,G,H,W`$, the separator consequences of $`2\text{-}\mathsf{RAN}`$, and the stated nonprovability results also have ordinary-language formalizations in $`\lbrace 0,1,+,\cdot,\leq\rbrace`$.
@@ -142,7 +142,7 @@ For $`B\in M`$, let
 X_{\lt B}=\lbrace x\in X\mid M\models\exists z\lt B\quad \rho(x,z,\bar{p})\rbrace.
 ```
 
-A **weight** is a coded function $`\mu:X\to M`$ with $`\mu(X)=\sum_{x\in X}\mu(x)>0`$, the sum being computed in $`M`$. The system is **concentrated** if, for every weight $`\mu`$ and every $`k\in\mathbb N`$ with $`k\geq1`$, there is $`B\in M`$ such that
+A **weight** is a coded function $`\mu:X\to M`$ with $`\mu(X)=\sum_{x\in X}\mu(x)\gt0`$, the sum being computed in $`M`$. The system is **concentrated** if, for every weight $`\mu`$ and every $`k\in\mathbb N`$ with $`k\geq1`$, there is $`B\in M`$ such that
 
 ```math
 k\mu(X\setminus X_{\lt B})\lt \mu(X).
@@ -214,7 +214,7 @@ The declaration also proves the following equivalences:
 
 ### Definable criterion and dual universality
 
-For $`q\in\mathbb N`$ and each $`\Pi_n`$ formula $`\rho(x,z,\bar p)`$ with $`q`$ parameter variables, there is a $`\Pi_{n+2}`$ formula $`\mathrm{HC}_{\rho}(\bar p)`$ chosen independently of the model. For $`\bar p\in M^q`$, the assertion $`M\models\mathrm{HC}_{\rho}(\bar p)`$ means that the system $`(\rho,[0,b)_M,\bar p)`$ is half-concentrated for every $`b\in M`$ with $`b>0`$. This uses all coded weights with positive total weight, as in [half-concentration](#witness-systems-and-concentration).
+For $`q\in\mathbb N`$ and each $`\Pi_n`$ formula $`\rho(x,z,\bar p)`$ with $`q`$ parameter variables, there is a $`\Pi_{n+2}`$ formula $`\mathrm{HC}_{\rho}(\bar p)`$ chosen independently of the model. For $`\bar p\in M^q`$, the assertion $`M\models\mathrm{HC}_{\rho}(\bar p)`$ means that the system $`(\rho,[0,b)_M,\bar p)`$ is half-concentrated for every $`b\in M`$ with $`b\gt0`$. This uses all coded weights with positive total weight, as in [half-concentration](#witness-systems-and-concentration).
 
 For countable $`M`$ and a prescribed countable family of cuts, there is one countable cofinal $`\Sigma_{n+1}`$-elementary extension $`K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ leaving those cuts unfilled and satisfying the following equivalences simultaneously for every $`q`$, $`\rho`$, and $`\bar p`$ as above:
 
@@ -235,7 +235,7 @@ and $`L\models\forall x\,\exists z\,\rho(x,z,\bar p)`$. Number quantifiers in th
 
 For every $`q\in\mathbb N`$ and $`\bar a\in M^q`$, this same $`K`$ satisfies a $`\Pi_{n+2}`$ formula $`\alpha(\bar a)`$ exactly when some such $`L`$ satisfies it. It satisfies a $`\Sigma_{n+2}`$ formula $`\beta(\bar a)`$ exactly when every such $`L`$ satisfies it. Here $`L`$ has arbitrary cardinality and need not be cofinal over $`M`$.
 
-If $`M\models\neg\mathrm{HC}_{\rho}(\bar p)`$, there is one $`b\in M`$ with $`b>0`$ such that every such $`L`$ contains $`x\in[0,b)_L`$ with
+If $`M\models\neg\mathrm{HC}_{\rho}(\bar p)`$, there is one $`b\in M`$ with $`b\gt0`$ such that every such $`L`$ contains $`x\in[0,b)_L`$ with
 
 ```math
 L\models\forall z\,\neg\rho(x,z,\bar p).
@@ -247,7 +247,7 @@ The bound $`b`$ is chosen before $`L`$; the input $`x`$ may depend on $`L`$.
 
 ### A uniform injection from failure of half-concentration
 
-For each witness formula $`\rho\in\Pi_n`$, there is a formula $`\theta\in\Sigma_{n+1}`$ such that the following holds in every model $`M\models I\Sigma_n`$. If a total system based on $`\rho`$ has a weight $`\mu`$ with $`V=\mu(X)\in M`$, $`V>0`$, and, for every $`B\in M`$,
+For each witness formula $`\rho\in\Pi_n`$, there is a formula $`\theta\in\Sigma_{n+1}`$ such that the following holds in every model $`M\models I\Sigma_n`$. If a total system based on $`\rho`$ has a weight $`\mu`$ with $`V=\mu(X)\in M`$, $`V\gt0`$, and, for every $`B\in M`$,
 
 ```math
 2\mu(X\setminus X_{\lt B})\geq V,
@@ -305,7 +305,7 @@ For a coded set $`R\subseteq M`$, a **coded orientation** of $`[R]^2`$ chooses e
 
 **Star condition.** For every $`a\in M`$ with $`a\geq2`$, there is $`N\in M`$ such that every coloring instance with no coded homogeneous set of size $`a`$ satisfies the following. For every coded $`R\subseteq S`$ with $`|R|\geq N`$ and every coded orientation of $`[R]^2`$, there are $`x\in R`$ and $`i\in\lbrace 0,1\rbrace`$ such that, for every $`B\in M`$, there is an out-neighbor $`y\in R`$ of $`x`$ for which $`\lbrace x,y\rbrace`$ has color $`i`$ and is unresolved at $`B`$.
 
-**Block condition.** For every $`a,t,k,\ell\in M`$ with $`a\geq2`$ and $`t,k,\ell>0`$, there is $`D\in M`$ such that every coloring instance with no coded homogeneous set of size $`a`$ satisfies the following. For every coded $`R\subseteq S`$, every coded orientation of $`[R]^2`$, and every coded sequence $`(A_j)_{j\in[0,D)_M}`$ of pairwise disjoint subsets of $`R`$ of size $`\ell`$, there is $`j\in[0,D)_M`$ such that every $`x\in A_j`$ has these properties:
+**Block condition.** For every $`a,t,k,\ell\in M`$ with $`a\geq2`$ and $`t,k,\ell\gt0`$, there is $`D\in M`$ such that every coloring instance with no coded homogeneous set of size $`a`$ satisfies the following. For every coded $`R\subseteq S`$, every coded orientation of $`[R]^2`$, and every coded sequence $`(A_j)_{j\in[0,D)_M}`$ of pairwise disjoint subsets of $`R`$ of size $`\ell`$, there is $`j\in[0,D)_M`$ such that every $`x\in A_j`$ has these properties:
 
 - For every $`B\in M`$, there is a coded set of $`t`$ out-neighbors in $`R`$ joined to $`x`$ by edges unresolved at $`B`$.
 - There is $`i\in\lbrace 0,1\rbrace`$ such that, for every $`B\in M`$, there is a coded set of $`k`$ out-neighbors in $`R`$ joined to $`x`$ by edges of color $`i`$ unresolved at $`B`$, together with a coded list of their color witnesses.
