@@ -24,7 +24,7 @@ Fix $n\in\mathbb N_{>0}$.
 
 | Statement | Lean declaration |
 | --- | --- |
-| There is a countable $K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})$$+\neg\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})$. There are a $\Sigma_{n+1}$ formula $\theta$ and a nonstandard $a\in K$ such that, for every $b\in K$, there is $p\in K$ for which $\theta_p$ defines a transitive two-coloring of the pairs from $[0,b)_K$ with no coded homogeneous set of size $a$. | `Pigeonhole_Principle.exists_weakPigeonhole_without_pairRamsey_fixed_sequence` |
+| There is a countable $K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})+\neg\mathsf{FRT}_{2}^{2}(\Sigma_{n+1})$. There are a $\Sigma_{n+1}$ formula $\theta$ and a nonstandard $a\in K$ such that, for every $b\in K$, there is $p\in K$ for which $\theta_p$ defines a transitive two-coloring of the pairs from $[0,b)_K$ with no coded homogeneous set of size $a$. | `Pigeonhole_Principle.exists_weakPigeonhole_without_pairRamsey_fixed_sequence` |
 | There is a countable $K\models I\Sigma_n+\mathsf{FRT}^{2}(\Sigma_{n+1})$ with $K\not\models\mathsf{FRT}^{3}_{2}(\Sigma_{n+1})$. There are a $\Sigma_{n+1}$ formula $\theta$ and $a\in K$ such that, for every $b\in K$, there is $p\in K$ for which $\theta_p$ defines a two-coloring of the triples from $[0,b)_K$ with no coded homogeneous set of size $a$. | `Pigeonhole_Principle.exists_pairRamsey_without_tripleRamsey_fixed_formula` |
 | For every $r\in\mathbb N_{>0}$, $I\Sigma_n\vdash\mathsf{FRT}^{r}(\Sigma_n)$. | `Pigeonhole_Principle.FoundationBridge.induction_proves_finiteRamsey` |
 
