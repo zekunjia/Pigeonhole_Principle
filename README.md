@@ -37,6 +37,8 @@ For the displayed sets of sentences $`T,U`$, a solid arrow from $`T`$ to $`U`$ m
 
 The full second-order implication from $`2\text{-}\mathsf{WWKL}_0(1/2)`$ to $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ is [BCWWY, Corollary 3.15][bcwwy], formalized here by `Pigeonhole_Principle.HalfMeasureTrees.halfWWKL_implies_RAN`. Its converse fails, since the first-order consequence sets are already strictly different.
 
+The application of BCWWY's Corollary 3.15 to this [tree-test formulation](#randomness-tests) is justified by [MeasureConventions.lean](Pigeonhole_Principle/MeasureConventions.lean). In every model $`(M,\mathcal S)\models\mathsf{RCA}_0`$ and for $`Y,Z\in\mathcal S`$, `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_implies_source` proves that Avigad–Dean–Rute 2-randomness of $`Y`$ relative to $`Z`$ implies tree-test 2-randomness. The underlying test translation is `Pigeonhole_Principle.HalfMeasureTrees.ADR.measure_conventions`.
+
 
 ## Main results
 
