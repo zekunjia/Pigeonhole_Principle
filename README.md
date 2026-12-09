@@ -24,8 +24,8 @@ Fix $`n\in\mathbb N_{>0}`$.
 
 | Statement | Lean declaration |
 | --- | --- |
-| There is a countable $`K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ with $`K\models\neg\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$. There are a $`\Sigma_{n+1}`$ formula $`\theta`$ and a nonstandard $`a\in K`$ such that, for every $`b\in K`$, there is $`p\in K`$ for which $`\theta_p`$ defines a transitive two-coloring of the pairs from $`[0,b)_K`$ with no coded homogeneous set of size $`a`$. | `Pigeonhole_Principle.exists_weakPigeonhole_without_pairRamsey_fixed_sequence` |
-| There is a countable $`K\models I\Sigma_n+\mathsf{FRT}^{2}(\Sigma_{n+1})`$ with $`K\models\neg\mathsf{FRT}^{3}_{2}(\Sigma_{n+1})`$. There are a $`\Sigma_{n+1}`$ formula $`\theta`$ and $`a\in K`$ such that, for every $`b\in K`$, there is $`p\in K`$ for which $`\theta_p`$ defines a two-coloring of the triples from $`[0,b)_K`$ with no coded homogeneous set of size $`a`$. | `Pigeonhole_Principle.exists_pairRamsey_without_tripleRamsey_fixed_formula` |
+| There is a countable $`K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})+\neg\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$. There are a $`\Sigma_{n+1}`$ formula $`\theta`$ and a nonstandard $`a\in K`$ such that, for every $`b\in K`$, there is $`p\in K`$ for which $`\theta_p`$ defines a transitive two-coloring of the pairs from $`[0,b)_K`$ with no coded homogeneous set of size $`a`$. | `Pigeonhole_Principle.exists_weakPigeonhole_without_pairRamsey_fixed_sequence` |
+| There is a countable $`K\models I\Sigma_n+\mathsf{FRT}^{2}(\Sigma_{n+1})+\neg\mathsf{FRT}^{3}_{2}(\Sigma_{n+1})`$. There are a $`\Sigma_{n+1}`$ formula $`\theta`$ and $`a\in K`$ such that, for every $`b\in K`$, there is $`p\in K`$ for which $`\theta_p`$ defines a two-coloring of the triples from $`[0,b)_K`$ with no coded homogeneous set of size $`a`$. | `Pigeonhole_Principle.exists_pairRamsey_without_tripleRamsey_fixed_formula` |
 | For every $`r\in\mathbb N_{>0}`$, $`I\Sigma_n\vdash\mathsf{FRT}^{r}(\Sigma_n)`$. | `Pigeonhole_Principle.FoundationBridge.induction_proves_finiteRamsey` |
 
 ### Ordinary-language versions
@@ -33,7 +33,7 @@ Fix $`n\in\mathbb N_{>0}`$.
 | Statement | Lean declaration |
 | --- | --- |
 | There is a countable $`K\models I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})`$ such that $`\mathsf{FRT}^{r}_{k}(\Sigma_{n+1})`$ fails for every $`r\in\mathbb N`$ with $`r\geq2`$ and every $`k\in K`$ with $`k\geq2`$. | `Pigeonhole_Principle.OrdinaryArithmetic.exists_weakPigeonhole_without_higherRamsey_ordinary` |
-| There is a countable $`K\models I\Sigma_n+\mathsf{FRT}^{2}(\Sigma_{n+1})`$ with $`K\models\neg\mathsf{FRT}^{3}_{2}(\Sigma_{n+1})`$. | `Pigeonhole_Principle.OrdinaryArithmetic.exists_pairRamsey_without_tripleRamsey_ordinary` |
+| There is a countable $`K\models I\Sigma_n+\mathsf{FRT}^{2}(\Sigma_{n+1})+\neg\mathsf{FRT}^{3}_{2}(\Sigma_{n+1})`$. | `Pigeonhole_Principle.OrdinaryArithmetic.exists_pairRamsey_without_tripleRamsey_ordinary` |
 
 ## Concentration and elementary extensions
 
@@ -162,22 +162,22 @@ The schemes `Pigeonhole_Principle.ModelsRestrictedStar` and `Pigeonhole_Principl
 
 ## First-order consequences of randomness
 
-Let $`\operatorname{Cn}`$ denote deductive closure and $`\operatorname{Th}_1`$ the provable first-order consequences of a second-order theory. Define
+Let $`\mathrm{Cn}`$ denote deductive closure and $`\mathrm{Th}_1`$ the provable first-order consequences of a second-order theory. Define
 
 ```math
-C=\operatorname{Cn}\bigl(I\Sigma_1+\mathsf{CARD}(\Sigma_2)\bigr).
+C=\mathrm{Cn}\bigl(I\Sigma_1+\mathsf{CARD}(\Sigma_2)\bigr).
 ```
 
 ```math
-G=\operatorname{Cn}\bigl(I\Sigma_1+\mathsf{GPHP}(\Sigma_2)\bigr).
+G=\mathrm{Cn}\bigl(I\Sigma_1+\mathsf{GPHP}(\Sigma_2)\bigr).
 ```
 
 ```math
-H=\operatorname{Th}_1\bigl(\mathsf{RCA}_0+2\text{-}\mathsf{RAN}\bigr).
+H=\mathrm{Th}_1\bigl(\mathsf{RCA}_0+2\text{-}\mathsf{RAN}\bigr).
 ```
 
 ```math
-W=\operatorname{Cn}\bigl(I\Sigma_1+\mathsf{WPHP}(\Sigma_2)\bigr).
+W=\mathrm{Cn}\bigl(I\Sigma_1+\mathsf{WPHP}(\Sigma_2)\bigr).
 ```
 
 The theories $`G`$ and $`H`$ are incomparable.
@@ -197,7 +197,7 @@ C\subsetneq H\subsetneq W.
 Furthermore,
 
 ```math
-\operatorname{Th}_1\bigl(2\text{-}\mathsf{WWKL}_0(1/2)\bigr)=W.
+\mathrm{Th}_1\bigl(2\text{-}\mathsf{WWKL}_0(1/2)\bigr)=W.
 ```
 
 Here $`2\text{-}\mathsf{WWKL}_0(1/2)`$ is $`\mathsf{RCA}_0`$ plus the following assertion in a second-order model $`(M,\mathcal S)`$, where $`\mathcal S\subseteq\mathcal P(M)`$. For every $`Z\in\mathcal S`$ and every $`\Delta^0_2(Z)`$ binary tree $`T`$, if, for every $`\ell\in M`$, there is a coded set $`A_\ell`$ of nodes of $`T`$ of length $`\ell`$ with $`2|A_\ell|\geq2^\ell`$, then $`T`$ has a path $`Y\in\mathcal S`$.
