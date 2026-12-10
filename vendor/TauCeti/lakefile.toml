@@ -1,3 +1,7 @@
+# Modified for Pigeonhole_Principle: Mathlib is pinned to fc4f59e;
+# unused test/lint drivers, executable targets, and linter options were removed.
+# See ../README.md for the upstream revision and license.
+
 name = "TauCeti"
 defaultTargets = ["TauCeti"]
 platformIndependent = true

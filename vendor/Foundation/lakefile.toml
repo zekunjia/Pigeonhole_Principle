@@ -1,3 +1,8 @@
+# Modified for Pigeonhole_Principle: Mathlib is pinned to fc4f59e;
+# the Foundation module glob was set, and doc-gen4, the default target,
+# Zoo targets, and unused Lean options were removed.
+# See ../README.md for the upstream revision and license.
+
 name = "Foundation"
 platformIndependent = true
 
