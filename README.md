@@ -1,18 +1,20 @@
 # Definable colorings and injections in arithmetic
 
-These Lean 4 proofs compare versions of the finite Ramsey theorem, pigeonhole principles, and the first-order consequences of relative 2-randomness in models of arithmetic.
+These Lean 4 proofs compare versions of the finite Ramsey theorem, pigeonhole principles, and the first-order consequences of relative 2-randomness in models of arithmetic. Here $`2\text{-}\mathsf{RAN}`$ denotes the [Nies–Shafer tree-test formulation](#randomness-tests); ADR randomness is named explicitly.
 
-## Questions answered
+## Comparison results and published questions
 
-The main separation theorems resolve comparison problems posed by Wei Wang in the [Tianyuan 2025 problem collection, Problems 12–13][tianyuan-problems], and in [§7 of *Finite Combinatorics and Fragments of Arithmetic*][wang-questions].
+The main separation theorems address comparison questions posed by Wei Wang in the [Tianyuan 2025 problem collection, Problems 12–13][tianyuan-problems], and in [§7 of *Finite Combinatorics and Fragments of Arithmetic*][wang-questions].
 
-- **The weak pigeonhole principle versus the finite Ramsey theorem for pairs.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$. This gives a negative answer to the $`I\Sigma_n`$ version of the first comparison in [Problem 12][tianyuan-problems].[^problem12-base]
-- **The finite Ramsey theorem for pairs versus triples.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{FRT}^{2}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{3}_{2}(\Sigma_{n+1})`$. Thus even the finite Ramsey theorem for pairs with every positive number of colors in the model does not imply the two-color finite Ramsey theorem for triples. This answers the second question in [Problem 12][tianyuan-problems] negatively and settles the pairs-versus-triples case of the broader comparison problem in [Wang, §7][wang-questions].
-- **The generalized pigeonhole principle versus relative 2-randomness.** Using the [tree-test formulation](#randomness-tests) of 2-randomness from [Nies–Shafer, Definitions 3.5–3.7][nies-shafer], the first-order consequences of $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ and $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$ are incomparable. This answers [Problem 13][tianyuan-problems]; in particular, it answers negatively [Wang's question in §7][wang-questions] whether $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ implies $`\mathsf{GPHP}(\Sigma_2)`$. The upper bound given by the weak pigeonhole principle, established by [BCWWY, Corollary 3.15 and Theorem 4.1][bcwwy], is therefore strict.
+- **The weak pigeonhole principle versus the finite Ramsey theorem for pairs.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$. This gives a negative answer to the $`I\Sigma_n`$ version of the first question in [Problem 12][tianyuan-problems].[^problem12-base]
+- **The finite Ramsey theorem for pairs versus triples.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{FRT}^{2}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{3}_{2}(\Sigma_{n+1})`$. Thus even the finite Ramsey theorem for pairs with every positive number of colors in the model does not imply the two-color finite Ramsey theorem for triples. This answers the second question in [Problem 12][tianyuan-problems] negatively and establishes the nonimplication from pairs to two-color triples in the broader comparison problem in [Wang, §7][wang-questions].
+- **The generalized pigeonhole principle versus relative 2-randomness.** For the [tree-test formulation](#randomness-tests) from [Nies–Shafer, Definitions 3.5–3.7][nies-shafer], the first-order consequences of $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ and $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$ are incomparable, and the weak pigeonhole principle gives a strict upper bound for this tree-test consequence set. These results establish the Nies–Shafer versions of the comparisons in [Problem 13][tianyuan-problems] and [Wang, §7][wang-questions].
+
+For the [Avigad–Dean–Rute (ADR) formulation][adr] used by [BCWWY][bcwwy], [MeasureConventions.lean](Pigeonhole_Principle/MeasureConventions.lean) proves the implication to tree-test randomness. This transfers the [separator result](#separator-sentences): over $`\mathsf{RCA}_0`$, ADR $`2\text{-}\mathsf{RAN}`$ proves $`\mathrm{Sep}_{\varphi_{\mathrm d}}`$, which is unprovable in $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$. The current countermodel is proved to satisfy tree-test randomness; it does not establish the ADR nonimplications to $`\mathsf{GPHP}(\Sigma_2)`$ or $`\mathsf{WPHP}(\Sigma_2)`$.
 
 The [main results](#main-results) give the precise statements and Lean declarations. A paper presenting these results and their proofs is being prepared.
 
-[^problem12-base]: The first display in Problem 12 has $`I\Sigma_{n+1}`$, whereas its surrounding discussion is over $`I\Sigma_n`$. The separation here uses $`I\Sigma_n`$; with $`I\Sigma_{n+1}`$, $`\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$ already follows from induction, as in the [finite Ramsey results](#finite-ramsey-theorem).
+[^problem12-base]: The first question in Problem 12 has $`I\Sigma_{n+1}`$, whereas its surrounding discussion is over $`I\Sigma_n`$. The separation here uses $`I\Sigma_n`$; with $`I\Sigma_{n+1}`$, $`\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$ already follows from induction, as in the [finite Ramsey results](#finite-ramsey-theorem).
 
 ## Diagrams of standard principles
 
@@ -39,15 +41,15 @@ In $`\mathsf{FRT}^{2}(\Sigma_{n+1})`$, the number of colors ranges over every po
 
 ### First-order consequence diagram
 
-Each node is a set of provable sentences in the ordinary first-order language $`\lbrace0,1,+,\cdot,\leq\rbrace`$. The notation $`\mathrm{Cn}`$ denotes deductive closure, and $`\mathrm{Th}_1`$ denotes the first-order consequences of a second-order theory, as in [first-order theories](#first-order-theories).
+Each node is a set of provable sentences in the ordinary first-order language $`\lbrace0,1,+,\cdot,\leq\rbrace`$. The notation $`\mathrm{Cn}`$ denotes deductive closure, and $`\mathrm{Th}_1`$ denotes the first-order consequences of a second-order theory, as in [first-order theories](#first-order-theories). The randomness node $`H`$ uses tree-test $`2\text{-}\mathsf{RAN}`$.
 
 For the displayed sets of sentences $`T,U`$, a solid arrow from $`T`$ to $`U`$ means $`U\subsetneq T`$; a red dashed arrow means $`\neg(U\subseteq T)`$. Thus all four downward inclusions are strict, and the two middle sets are incomparable.
 
-![The first-order consequence sets form a diamond: the weak pigeonhole principle is at the top, the generalized pigeonhole principle and relative 2-randomness are incomparable in the middle, and the cardinality principle is at the bottom.](docs/diagrams/randomness_consequences.svg)
+![The first-order consequence sets form a diamond: the weak pigeonhole principle is at the top, the generalized pigeonhole principle and tree-test relative 2-randomness are incomparable in the middle, and the cardinality principle is at the bottom.](docs/diagrams/randomness_consequences.svg)
 
 `Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences`
 
-The full second-order implication from $`2\text{-}\mathsf{WWKL}_0(1/2)`$ to $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ is [BCWWY, Corollary 3.15][bcwwy], formalized here by `Pigeonhole_Principle.HalfMeasureTrees.halfWWKL_implies_RAN`. Its converse fails, since the first-order consequence sets are already strictly different.
+[BCWWY, Corollary 3.15][bcwwy] proves that $`2\text{-}\mathsf{WWKL}_0(1/2)`$ implies the ADR randomness principle. The measure-convention bridge below yields its tree-test consequence; the tree-test implication is formalized by `Pigeonhole_Principle.HalfMeasureTrees.halfWWKL_implies_RAN`. The tree-test theory $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ does not imply $`2\text{-}\mathsf{WWKL}_0(1/2)`$, since its first-order consequence set is strictly smaller.
 
 The application of BCWWY's Corollary 3.15 to this [tree-test formulation](#randomness-tests) is justified by [MeasureConventions.lean](Pigeonhole_Principle/MeasureConventions.lean). In every model $`(M,\mathcal S)\models\mathsf{RCA}_0`$ and for $`Y,Z\in\mathcal S`$, `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_implies_source` proves that [Avigad–Dean–Rute (ADR) 2-randomness][adr] of $`Y`$ relative to $`Z`$ implies tree-test 2-randomness. The underlying test translation is `Pigeonhole_Principle.HalfMeasureTrees.ADR.measure_conventions`.
 
@@ -109,7 +111,7 @@ Fix $`n\in\mathbb N`$ with $`n\geq1`$ and $`M\models I\Sigma_n`$. In the rows in
 
 ### Relative 2-randomness and first-order theories
 
-The [randomness tests](#randomness-tests), the [sentence for the generalized pigeonhole principle](#one-sentence-for-the-generalized-pigeonhole-principle) $`\Gamma`$, the theories $`C,G,H,W`$, and the separator sentences $`\mathrm{Sep}_\varphi`$ are defined in [first-order consequences of randomness](#first-order-consequences-of-randomness). Inclusions here compare provable first-order consequences.
+The [randomness tests](#randomness-tests), the [sentence for the generalized pigeonhole principle](#one-sentence-for-the-generalized-pigeonhole-principle) $`\Gamma`$, the theories $`C,G,H,W`$, and the separator sentences $`\mathrm{Sep}_\varphi`$ are defined in [first-order consequences of randomness](#first-order-consequences-of-randomness). Inclusions here compare provable first-order consequences. In this table, $`2\text{-}\mathsf{RAN}`$ and $`H`$ use the tree-test formulation.
 
 | Result | Lean declaration |
 | --- | --- |
@@ -152,7 +154,7 @@ In the following table, $`m,r\in\mathbb N`$ satisfy $`m,r\geq1`$. For second-ord
 | $`\mathsf{FRT}^{r}(\Sigma_m)`$ | $`\mathsf{FRT}^{r}_{k}(\Sigma_m)`$ for every positive $`k\in M`$. |
 | $`I\Sigma_m`$ | Induction for $`\Sigma_m`$ formulas with parameters. |
 | $`B\Sigma_m`$ | Collection for $`\Sigma_m`$ formulas with parameters. |
-| $`2\text{-}\mathsf{RAN}`$ (relative 2-randomness principle) | For every $`Z\in\mathcal S`$, there is $`Y\in\mathcal S`$ that is [2-random](#randomness-tests) relative to $`Z`$: every relative tree test has a level $`i\in M`$ such that $`Y`$ is a path through none of its trees $`T_{i,j}`$, $`j\in M`$. |
+| $`2\text{-}\mathsf{RAN}`$ (relative 2-randomness principle using tree tests) | For every $`Z\in\mathcal S`$, there is $`Y\in\mathcal S`$ that is [2-random](#randomness-tests) relative to $`Z`$: every relative tree test has a level $`i\in M`$ such that $`Y`$ is a path through none of its trees $`T_{i,j}`$, $`j\in M`$. |
 | $`2\text{-}\mathsf{WWKL}_0(1/2)`$ | $`\mathsf{RCA}_0`$ plus the assertion that, for every $`Z\in\mathcal S`$, every $`\Delta^0_2(Z)`$ binary tree satisfying the [half-measure condition](#half-measure-trees) has a path in $`\mathcal S`$. |
 
 The formulations of the weak pigeonhole principle and the half-measure tree principle follow [BCWWY, Definitions 2.5 and 3.1][bcwwy]. The cardinality and generalized pigeonhole principles originate in [Kaye, §§3.1–3.2][kaye]; their restrictions by formula complexity and the notation for definable versions of the finite Ramsey theorem follow [Wang, §2][wang-formalizations].
@@ -435,7 +437,7 @@ All programs, indices, computation witnesses, and lengths in this definition ran
 
 Following [Avigad–Dean–Rute (ADR), §3, immediately before Proposition 3.6][adr], $`Y`$ is **ADR 2-random relative to $`Z`$** if every sequence $`(A_i)_{i\in M}`$ of $`\Sigma^0_2(Z)`$ classes with uniformly $`Z`$-computable presentations and $`\mu(A_i)\leq2^{-i}`$ has some $`i\in M`$ with $`Y\notin A_i`$, where measure is interpreted through strict $`\Pi^0_2(Z)`$ presentations of the complements (Lean: `Pigeonhole_Principle.HalfMeasureTrees.ADR.Random`).
 
-The equivalent **certificate-test definition** uses a program $`e\in M`$ with oracle $`Z`$. A certificate $`(\sigma,w)`$, with $`\sigma\in2^{\lt M}`$ and $`w\in M`$, is accepted at level $`i\in M`$ if the program never outputs $`0`$ on input $`(i,\sigma,w,s)`$, for any $`s\in M`$. For every $`i,k\in M`$ and every coded prefix-free list $`(\sigma_h)_{h\in[0,k)_M}`$ with coded witnesses $`(w_h)_{h\in[0,k)_M}`$ accepted at level $`i`$, the test must satisfy
+The **certificate-test definition**, equivalent to the tree-test definition, uses a program $`e\in M`$ with oracle $`Z`$. A certificate $`(\sigma,w)`$, with $`\sigma\in2^{\lt M}`$ and $`w\in M`$, is accepted at level $`i\in M`$ if the program never outputs $`0`$ on input $`(i,\sigma,w,s)`$, for any $`s\in M`$. For every $`i,k\in M`$ and every coded prefix-free list $`(\sigma_h)_{h\in[0,k)_M}`$ with coded witnesses $`(w_h)_{h\in[0,k)_M}`$ accepted at level $`i`$, the test must satisfy
 
 ```math
 2^i\sum_{h\in[0,k)_M}2^{\ell-|\sigma_h|}\leq2^\ell
@@ -463,7 +465,7 @@ H=\mathrm{Th}_1\bigl(\mathsf{RCA}_0+2\text{-}\mathsf{RAN}\bigr).
 W=\mathrm{Cn}\bigl(I\Sigma_1+\mathsf{WPHP}(\Sigma_2)\bigr).
 ```
 
-In these definitions, the schemes for $`C,G,W`$ use strictly prenex $`\Sigma_2`$ formulas in the language with $`2^x`$. Lean translates the displayed theories into $`\lbrace0,1,+,\cdot,\leq\rbrace`$, with the ordinary $`I\Sigma_1`$ base, using `Pigeonhole_Principle.OrdinaryRelative.ordinaryFirstOrderTheory`, and takes their ordinary first-order consequences. The translation preserves provability by `Pigeonhole_Principle.OrdinaryHenkinBridge.calculusProvable_firstOrder_iff`.
+Here $`H`$ uses the [tree-test formulation](#randomness-tests) of $`2\text{-}\mathsf{RAN}`$. In these definitions, the schemes for $`C,G,W`$ use strictly prenex $`\Sigma_2`$ formulas in the language with $`2^x`$. Lean translates the displayed theories into $`\lbrace0,1,+,\cdot,\leq\rbrace`$, with the ordinary $`I\Sigma_1`$ base, using `Pigeonhole_Principle.OrdinaryRelative.ordinaryFirstOrderTheory`, and takes their ordinary first-order consequences. The translation preserves provability by `Pigeonhole_Principle.OrdinaryHenkinBridge.calculusProvable_firstOrder_iff`.
 
 The theories $`G`$ and $`H`$ are incomparable. The witnesses are $`\Gamma\in G\setminus H`$, defined below, and $`\mathrm{Sep}_{\varphi_{\mathrm d}}\in H\setminus G`$, for the [diagonal separator formula](#separator-sentences).
 
@@ -513,7 +515,7 @@ for every $`j\in M`$, with totality for cofinally many $`j\in M`$. Thus the same
 
 In ordinary-language consequence statements, $`\mathrm{Sep}_\varphi`$ denotes the translation of the complete separator sentence, `Pigeonhole_Principle.OrdinaryRelative.ordinarySeparatorSentence φ`; its interpretation over $`I\Sigma_1`$ is given by `Pigeonhole_Principle.OrdinaryRelative.holds_ordinarySeparatorSentence`.
 
-The separator scheme consists of these sentences for all $`\varphi\in\Sigma_2`$. It is implied by $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$. Over $`I\Sigma_1`$, it is equivalent to one fixed instance and implies $`\mathsf{CARD}(\Sigma_2)`$.
+The separator scheme consists of these sentences for all $`\varphi\in\Sigma_2`$. It is implied by $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$. Over $`I\Sigma_1`$, it is equivalent to one fixed instance and implies $`\mathsf{CARD}(\Sigma_2)`$. The separator implication also holds for ADR randomness over $`\mathsf{RCA}_0`$, by `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_implies_source` together with `Pigeonhole_Principle.Randomness.separator_sentence_of_randomness`.
 
 The countermodel construction supplies one fixed diagonal formula $`\varphi_{\mathrm d}(u,a,j,z)\in\Sigma_2`$ for which $`\mathrm{Sep}_{\varphi_{\mathrm d}}`$ fails in a countable model of $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$. This is the sentence in $`H\setminus G`$ named in the result table.
 
