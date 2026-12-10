@@ -4,8 +4,9 @@ module
 Portions adapted from google-deepmind/formal-papers (PaperLib),
 PaperLib/Logic/ReverseMathematics/WeakArithmetic.lean,
 revision 91adefe6461210c45db016e24d90cbff62062886.
-Local adaptations: quantifier contraction and the bitmask/witness construction
-are generalized to arbitrary levels of the arithmetic hierarchy.
+Local adaptations: quantifier contraction, the bitmask/witness construction,
+and `ModelsISigma.exists_bitmask_iff_of_isSigma2` are generalized to arbitrary
+levels of the arithmetic hierarchy.
 The adapted portions are licensed under Apache-2.0; see vendor/PaperLib/LICENSE
 and THIRD_PARTY_NOTICES.md for the license and declaration-level provenance.
 -/

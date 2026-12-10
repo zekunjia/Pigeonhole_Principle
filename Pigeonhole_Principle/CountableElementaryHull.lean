@@ -1,5 +1,15 @@
 module
 
+/-
+Portions adapted from google-deepmind/formal-papers (PaperLib),
+PaperLib/Logic/ReverseMathematics/ElementaryCut.lean,
+revision 91adefe6461210c45db016e24d90cbff62062886.
+Local adaptation: `ElemCut.eval_val` is generalized to the subtype inclusion
+of a countable elementary hull in an arbitrary `ExpArith` model.
+The adapted portions are licensed under Apache-2.0; see vendor/PaperLib/LICENSE
+and THIRD_PARTY_NOTICES.md for the license and declaration-level provenance.
+-/
+
 public import Pigeonhole_Principle.ElementaryExtensionRepresentatives
 public import Mathlib.Algebra.Order.Ring.InjSurj
 public import Mathlib.Algebra.Ring.Subsemiring.Basic
