@@ -1,18 +1,18 @@
 # Definable colorings and injections in arithmetic
 
-These Lean 4 proofs compare finite Ramsey principles, pigeonhole principles, and the first-order consequences of relative 2-randomness in models of arithmetic.
+These Lean 4 proofs compare versions of the finite Ramsey theorem, pigeonhole principles, and the first-order consequences of relative 2-randomness in models of arithmetic.
 
 ## Questions answered
 
 The main separation theorems resolve comparison problems posed by Wei Wang in the [Tianyuan 2025 problem collection, Problems 12–13][tianyuan-problems], and in [§7 of *Finite Combinatorics and Fragments of Arithmetic*][wang-questions].
 
-- **Weak pigeonhole versus finite Ramsey for pairs.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$. This gives a negative answer to the $`I\Sigma_n`$ version of the first comparison in [Problem 12][tianyuan-problems].[^problem12-base]
-- **Finite Ramsey for pairs versus triples.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{FRT}^{2}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{3}_{2}(\Sigma_{n+1})`$. Thus even the pairs principle with every positive number of colors does not imply the two-color triples principle. This answers the second question in [Problem 12][tianyuan-problems] negatively and settles the pairs-versus-triples case of the broader comparison problem in [Wang, §7][wang-questions].
-- **Generalized pigeonhole versus relative 2-randomness.** Using the [tree-test formulation](#randomness-tests) of 2-randomness from [Nies–Shafer, Definitions 3.5–3.7][nies-shafer], the first-order consequences of $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ and $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$ are incomparable. This answers [Problem 13][tianyuan-problems]; in particular, it answers negatively [Wang's question in §7][wang-questions] whether $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ implies $`\mathsf{GPHP}(\Sigma_2)`$. The weak-pigeonhole upper bound supplied by [BCWWY, Corollary 3.15 and Theorem 4.1][bcwwy] is therefore strict.
+- **The weak pigeonhole principle versus the finite Ramsey theorem for pairs.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$. This gives a negative answer to the $`I\Sigma_n`$ version of the first comparison in [Problem 12][tianyuan-problems].[^problem12-base]
+- **The finite Ramsey theorem for pairs versus triples.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{FRT}^{2}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{3}_{2}(\Sigma_{n+1})`$. Thus even the finite Ramsey theorem for pairs with every positive number of colors in the model does not imply the two-color finite Ramsey theorem for triples. This answers the second question in [Problem 12][tianyuan-problems] negatively and settles the pairs-versus-triples case of the broader comparison problem in [Wang, §7][wang-questions].
+- **The generalized pigeonhole principle versus relative 2-randomness.** Using the [tree-test formulation](#randomness-tests) of 2-randomness from [Nies–Shafer, Definitions 3.5–3.7][nies-shafer], the first-order consequences of $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ and $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$ are incomparable. This answers [Problem 13][tianyuan-problems]; in particular, it answers negatively [Wang's question in §7][wang-questions] whether $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ implies $`\mathsf{GPHP}(\Sigma_2)`$. The upper bound given by the weak pigeonhole principle, established by [BCWWY, Corollary 3.15 and Theorem 4.1][bcwwy], is therefore strict.
 
 The [main results](#main-results) give the precise statements and Lean declarations. A paper presenting these results and their proofs is being prepared.
 
-[^problem12-base]: The first display in Problem 12 has $`I\Sigma_{n+1}`$, whereas its surrounding discussion is over $`I\Sigma_n`$. The separation here uses $`I\Sigma_n`$; with $`I\Sigma_{n+1}`$, $`\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$ already follows from induction, as in the [finite Ramsey results](#finite-ramsey-principles).
+[^problem12-base]: The first display in Problem 12 has $`I\Sigma_{n+1}`$, whereas its surrounding discussion is over $`I\Sigma_n`$. The separation here uses $`I\Sigma_n`$; with $`I\Sigma_{n+1}`$, $`\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$ already follows from induction, as in the [finite Ramsey results](#finite-ramsey-theorem).
 
 ## Diagrams of standard principles
 
@@ -24,16 +24,16 @@ Fix $`n\in\mathbb N`$ with $`n\geq1`$. Comparisons are over $`I\Sigma_n`$ in the
 
 ![Arithmetic implications and separations over I Sigma n, with solid implication arrows and red dashed nonimplication arrows.](docs/diagrams/arithmetic_implications.svg)
 
-In $`\mathsf{FRT}^{2}(\Sigma_{n+1})`$, the number of colors ranges over every positive element of the model. The arrows from $`B\Sigma_{n+1}`$ to the Ramsey principles also hold for $`\mathsf{FRT}^{r}(\Sigma_{n+1})`$ for every $`r\in\mathbb N`$ with $`r\geq1`$. The two separations are stated in the [finite Ramsey results](#finite-ramsey-principles).
+In $`\mathsf{FRT}^{2}(\Sigma_{n+1})`$, the number of colors ranges over every positive element of the model. The arrows from $`B\Sigma_{n+1}`$ to the displayed versions of the finite Ramsey theorem also hold for $`\mathsf{FRT}^{r}(\Sigma_{n+1})`$ for every $`r\in\mathbb N`$ with $`r\geq1`$. The two separations are stated in the [finite Ramsey results](#finite-ramsey-theorem).
 
 <details>
 <summary>Sources and Lean declarations for the implications</summary>
 
 - Induction implies collection: `FFL.FirstOrder.Arithmetic.BSigma_weakerThan_ISigma`, for the bundled Foundation library's `FFL.FirstOrder.Arithmetic.ISigma` and `FFL.FirstOrder.Arithmetic.BSigma` theories. The remaining implication declarations use this project's arithmetic syntax and schemes. See [Paris–Kirby][paris-kirby] for the induction–collection hierarchy.
-- Collection implies finite Ramsey and weak pigeonhole: `Pigeonhole_Principle.modelsFRT_of_collection` and `Pigeonhole_Principle.modelsWPHP_of_collection`. For finite Ramsey, see [Wang, Proposition 3.1(5)][wang-basics]. For weak pigeonhole, use the equivalence between collection and the usual pigeonhole principle proved by [Dimitracopoulos–Paris][dimitracopoulos-paris], restated in [BCWWY, Theorem 2.3][bcwwy].
-- Finite Ramsey with every positive number of colors implies its two-color version: `Pigeonhole_Principle.ModelsFRT.fixedColors`. This follows directly from the definition; see [Wang, §2][wang-formalizations].
-- Two-color finite Ramsey for triples implies two-color finite Ramsey for pairs: `Pigeonhole_Principle.modelsFRTFixedColors_two_two_of_three_two`. See [Wang, Proposition 3.1(3)][wang-basics].
-- Weak pigeonhole implies generalized pigeonhole, which implies cardinality: `Pigeonhole_Principle.modelsGPHP_of_wphp` and `Pigeonhole_Principle.modelsCARD_of_gphp`. See [Wang, Proposition 3.1(2)][wang-basics]. [Kaye, §3.2, p. 551][kaye] also gives the implication from generalized pigeonhole to cardinality.
+- Collection implies the finite Ramsey theorem and the weak pigeonhole principle: `Pigeonhole_Principle.modelsFRT_of_collection` and `Pigeonhole_Principle.modelsWPHP_of_collection`. For the finite Ramsey theorem, see [Wang, Proposition 3.1(5)][wang-basics]. For the weak pigeonhole principle, use the equivalence between collection and the usual pigeonhole principle proved by [Dimitracopoulos–Paris][dimitracopoulos-paris], restated in [BCWWY, Theorem 2.3][bcwwy].
+- The finite Ramsey theorem with every positive number of colors implies its two-color version: `Pigeonhole_Principle.ModelsFRT.fixedColors`. This follows directly from the definition; see [Wang, §2][wang-formalizations].
+- The two-color finite Ramsey theorem for triples implies the two-color finite Ramsey theorem for pairs: `Pigeonhole_Principle.modelsFRTFixedColors_two_two_of_three_two`. See [Wang, Proposition 3.1(3)][wang-basics].
+- The weak pigeonhole principle implies the generalized pigeonhole principle, which implies the cardinality principle: `Pigeonhole_Principle.modelsGPHP_of_wphp` and `Pigeonhole_Principle.modelsCARD_of_gphp`. See [Wang, Proposition 3.1(2)][wang-basics]. [Kaye, §3.2, p. 551][kaye] also gives the implication from the generalized pigeonhole principle to the cardinality principle.
 
 </details>
 
@@ -43,7 +43,7 @@ Each node is a set of provable sentences in the ordinary first-order language $`
 
 For the displayed sets of sentences $`T,U`$, a solid arrow from $`T`$ to $`U`$ means $`U\subsetneq T`$; a red dashed arrow means $`\neg(U\subseteq T)`$. Thus all four downward inclusions are strict, and the two middle sets are incomparable.
 
-![The first-order consequence sets form a diamond: weak pigeonhole is at the top, generalized pigeonhole and relative 2-randomness are incomparable in the middle, and cardinality is at the bottom.](docs/diagrams/randomness_consequences.svg)
+![The first-order consequence sets form a diamond: the weak pigeonhole principle is at the top, the generalized pigeonhole principle and relative 2-randomness are incomparable in the middle, and the cardinality principle is at the bottom.](docs/diagrams/randomness_consequences.svg)
 
 `Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences`
 
@@ -56,7 +56,7 @@ The application of BCWWY's Corollary 3.15 to this [tree-test formulation](#rando
 
 The tables give the results and their Lean declarations. Source notes identify results from the literature that are also proved in Lean; full bibliographic details appear in [References](#references). The [notation](#notation-and-principles) and the definitions linked below specify the principles, witness systems, colorings, and theories.
 
-### Finite Ramsey principles
+### Finite Ramsey theorem
 
 Fix $`n\in\mathbb N`$ with $`n\geq1`$.
 
@@ -67,7 +67,7 @@ Fix $`n\in\mathbb N`$ with $`n\geq1`$.
 | For every $`r\in\mathbb N`$ with $`r\geq1`$, $`I\Sigma_n\vdash\mathsf{FRT}^{r}(\Sigma_n)`$.[^ramsey-formulations] | `Pigeonhole_Principle.FoundationBridge.induction_proves_finiteRamsey` |
 | For every $`r\in\mathbb N`$ with $`r\geq1`$, $`I\Sigma_n`$ proves that the [Erdős–Rado-type bound](#explicit-ramsey-bounds) $`E_r(a,k)`$ suffices for every $`\Sigma_n`$-definable $`k`$-coloring of $`r`$-element subsets, for all positive $`a,k`$. It also proves that $`\binom{2a-2}{a-1}`$ suffices for two-colorings of pairs.[^ramsey-formulations] **Classical sources:** [Erdős–Rado, Theorem 1 and its proof][erdos-rado] for the recursive method; [Erdős–Szekeres, p. 466, equation (3)][erdos-szekeres] for the binomial bound. | `Pigeonhole_Principle.FoundationBridge.induction_proves_erdosRado_bound`; `Pigeonhole_Principle.FoundationBridge.induction_proves_binomial_pair_bound` |
 
-[^ramsey-formulations]: Coded homogeneous sets and coded increasing homogeneous sequences give equivalent Ramsey formulations. Coded sets admit such enumerations by `Pigeonhole_Principle.exists_coded_enumeration`; for pairs, see `Pigeonhole_Principle.PairFormulaHomogeneousMask.exists_sequence`. Conversely, `Pigeonhole_Principle.exists_bitmask_of_sigma0` codes the range of a bounded coded increasing sequence, and `Pigeonhole_Principle.cardMask_coded_image` shows that this set has the same size as the sequence; for pairs, see `Pigeonhole_Principle.PairFormulaHomogeneousSequence.exists_mask`. The pairs-specific Ramsey formulation agrees with the sequence and general fixed-color formulations by `Pigeonhole_Principle.modelsFRTTwoPairs_iff_sequence`, `Pigeonhole_Principle.modelsFRTFixedColors_two_of_twoPairs`, and `Pigeonhole_Principle.modelsFRTTwoPairs_of_fixedColors` (with `r = 0` and `k = 2` in the last lemma).
+[^ramsey-formulations]: Coded homogeneous sets and coded increasing homogeneous sequences give equivalent formulations of the finite Ramsey theorem. Coded sets admit such enumerations by `Pigeonhole_Principle.exists_coded_enumeration`; for pairs, see `Pigeonhole_Principle.PairFormulaHomogeneousMask.exists_sequence`. Conversely, `Pigeonhole_Principle.exists_bitmask_of_sigma0` codes the range of a bounded coded increasing sequence, and `Pigeonhole_Principle.cardMask_coded_image` shows that this set has the same size as the sequence; for pairs, see `Pigeonhole_Principle.PairFormulaHomogeneousSequence.exists_mask`. The pairs-specific formulation of the finite Ramsey theorem agrees with the sequence and general fixed-color formulations by `Pigeonhole_Principle.modelsFRTTwoPairs_iff_sequence`, `Pigeonhole_Principle.modelsFRTFixedColors_two_of_twoPairs`, and `Pigeonhole_Principle.modelsFRTTwoPairs_of_fixedColors` (with `r = 0` and `k = 2` in the last lemma).
 
 #### Ordinary-language versions
 
@@ -94,7 +94,7 @@ Fix $`n\in\mathbb N`$ with $`n\geq1`$ and $`M\models I\Sigma_n`$. See [witness s
 
 [^concentration-formulation]: The one-system equivalence is the singleton-family case of the cited theorem, using `Pigeonhole_Principle.WitnessSystem.halfConcentrated_iff_concentrated` to pass from half-concentration to concentration.
 
-### Pigeonhole and collection characterizations
+### Characterizations of pigeonhole principles and collection
 
 Fix $`n\in\mathbb N`$ with $`n\geq1`$ and $`M\models I\Sigma_n`$. In the rows involving $`c`$, fix $`c\in\mathbb N`$ with $`c\geq1`$. Each bound $`b\in M`$ satisfies $`b\geq1`$.
 
@@ -109,7 +109,7 @@ Fix $`n\in\mathbb N`$ with $`n\geq1`$ and $`M\models I\Sigma_n`$. In the rows in
 
 ### Relative 2-randomness and first-order theories
 
-The [randomness tests](#randomness-tests), the [generalized pigeonhole sentence](#one-sentence-for-generalized-pigeonhole) $`\Gamma`$, the theories $`C,G,H,W`$, and the separator sentences $`\mathrm{Sep}_\varphi`$ are defined in [first-order consequences of randomness](#first-order-consequences-of-randomness). Inclusions here compare provable first-order consequences.
+The [randomness tests](#randomness-tests), the [sentence for the generalized pigeonhole principle](#one-sentence-for-the-generalized-pigeonhole-principle) $`\Gamma`$, the theories $`C,G,H,W`$, and the separator sentences $`\mathrm{Sep}_\varphi`$ are defined in [first-order consequences of randomness](#first-order-consequences-of-randomness). Inclusions here compare provable first-order consequences.
 
 | Result | Lean declaration |
 | --- | --- |
@@ -122,7 +122,7 @@ The [randomness tests](#randomness-tests), the [generalized pigeonhole sentence]
 | $`\mathrm{Th}_1(2\text{-}\mathsf{WWKL}_0(1/2))=W`$. In particular, $`H\subsetneq\mathrm{Th}_1(2\text{-}\mathsf{WWKL}_0(1/2))`$. **Source for the equality:** [BCWWY, Theorem 4.1][bcwwy]. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences` |
 | $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ does not prove $`\mathsf{WPHP}(\Sigma_2)`$; a fixed instance is unprovable. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.rca0_ran_does_not_prove_wphp`; `Pigeonhole_Principle.FirstOrderComparison.Ordinary.fixed_wphp_not_mem_h` |
 | Over $`I\Sigma_1`$, the separator scheme is equivalent to one fixed separator sentence and implies $`\mathsf{CARD}(\Sigma_2)`$. | `Pigeonhole_Principle.OrdinaryHenkinBridge.universal_separator_theory_closure_eq_separator_theory`; `Pigeonhole_Principle.OrdinaryHenkinBridge.separator_theory_proves_cardinality` |
-| Over $`I\Sigma_1`$, the single sentence $`\Gamma`$, a generalized pigeonhole instance for a universal $`\Sigma_2`$ formula, is equivalent to the full scheme $`\mathsf{GPHP}(\Sigma_2)`$. | `Pigeonhole_Principle.OrdinaryHenkinBridge.gamma_theory_closure_eq_generalizedPigeonhole` |
+| Over $`I\Sigma_1`$, the single sentence $`\Gamma`$, an instance of the generalized pigeonhole principle for a universal $`\Sigma_2`$ formula, is equivalent to the full scheme $`\mathsf{GPHP}(\Sigma_2)`$. | `Pigeonhole_Principle.OrdinaryHenkinBridge.gamma_theory_closure_eq_generalizedPigeonhole` |
 | In every $`(M,\mathcal S)\models\mathsf{RCA}_0`$, for $`Y,Z\in\mathcal S`$, the tree-test and certificate-test definitions of 2-randomness relative to $`Z`$ are equivalent. | `Pigeonhole_Principle.certificate_random_iff_tree_random`; `Pigeonhole_Principle.certificate_random_iff_multitape_tree_random` |
 | If $`M\models I\Sigma_1`$ admits an [amenable](#amenable-random-sets) 2-random set $`R\subseteq M`$, there is $`\mathcal S\subseteq\mathcal P(M)`$ with $`(M,\mathcal S)\models\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$. If $`M`$ is countable, $`\mathcal S`$ can be countable. | `Pigeonhole_Principle.OracleMultitape.exists_randomness_expansion_of_amenable_random`; `Pigeonhole_Principle.OracleMultitape.exists_countable_randomness_expansion_of_amenable_random` |
 
@@ -148,16 +148,16 @@ In the following table, $`m,r\in\mathbb N`$ satisfy $`m,r\geq1`$. For second-ord
 | $`\mathsf{WPHP}(\Sigma_m)`$ (weak pigeonhole principle for $`\Sigma_m`$ formulas) | For every $`b\in M`$ with $`b\gt0`$, no $`\Sigma_m`$ formula with parameters defines an injection $`[0,2b)_M\to[0,b)_M`$. |
 | $`\mathsf{GPHP}(\Sigma_m)`$ (generalized pigeonhole principle for $`\Sigma_m`$ formulas) | For every $`\Sigma_m`$ formula $`\theta`$ and every $`c\in M`$, there is $`b\in M`$ such that no parameter instance of $`\theta`$ defines an injection $`[0,b)_M\to[0,c)_M`$. |
 | $`\mathsf{CARD}(\Sigma_m)`$ (cardinality principle for $`\Sigma_m`$ formulas) | For every $`c\in M`$, no $`\Sigma_m`$ formula with parameters defines an injection from all of $`M`$ into $`[0,c)_M`$. |
-| $`\mathsf{FRT}^{r}_{k}(\Sigma_m)`$ (finite Ramsey principle for $`\Sigma_m`$ formulas, arity $`r`$, and $`k`$ colors) | For every $`\Sigma_m`$ formula $`\theta`$ and every $`a\in M`$, there is $`b\in M`$ such that every parameter instance of $`\theta`$ defining a $`k`$-coloring of the $`r`$-element subsets of $`[0,b)_M`$ has a coded homogeneous set of size $`a`$. |
+| $`\mathsf{FRT}^{r}_{k}(\Sigma_m)`$ (finite Ramsey theorem for $`\Sigma_m`$ formulas, arity $`r`$, and $`k`$ colors) | For every $`\Sigma_m`$ formula $`\theta`$ and every $`a\in M`$, there is $`b\in M`$ such that every parameter instance of $`\theta`$ defining a $`k`$-coloring of the $`r`$-element subsets of $`[0,b)_M`$ has a coded homogeneous set of size $`a`$. |
 | $`\mathsf{FRT}^{r}(\Sigma_m)`$ | $`\mathsf{FRT}^{r}_{k}(\Sigma_m)`$ for every positive $`k\in M`$. |
 | $`I\Sigma_m`$ | Induction for $`\Sigma_m`$ formulas with parameters. |
 | $`B\Sigma_m`$ | Collection for $`\Sigma_m`$ formulas with parameters. |
 | $`2\text{-}\mathsf{RAN}`$ (relative 2-randomness principle) | For every $`Z\in\mathcal S`$, there is $`Y\in\mathcal S`$ that is [2-random](#randomness-tests) relative to $`Z`$: every relative tree test has a level $`i\in M`$ such that $`Y`$ is a path through none of its trees $`T_{i,j}`$, $`j\in M`$. |
 | $`2\text{-}\mathsf{WWKL}_0(1/2)`$ | $`\mathsf{RCA}_0`$ plus the assertion that, for every $`Z\in\mathcal S`$, every $`\Delta^0_2(Z)`$ binary tree satisfying the [half-measure condition](#half-measure-trees) has a path in $`\mathcal S`$. |
 
-The weak pigeonhole and half-measure tree formulations follow [BCWWY, Definitions 2.5 and 3.1][bcwwy]. The cardinality and generalized pigeonhole schemes originate in [Kaye, §§3.1–3.2][kaye]; their restrictions by formula complexity and the definable finite Ramsey notation follow [Wang, §2][wang-formalizations].
+The formulations of the weak pigeonhole principle and the half-measure tree principle follow [BCWWY, Definitions 2.5 and 3.1][bcwwy]. The cardinality and generalized pigeonhole principles originate in [Kaye, §§3.1–3.2][kaye]; their restrictions by formula complexity and the notation for definable versions of the finite Ramsey theorem follow [Wang, §2][wang-formalizations].
 
-The underlying development uses the language $`\lbrace 0,1,+,\cdot,x\mapsto2^x,\leq\rbrace`$. The ordinary-language Ramsey variants use $`\lbrace 0,1,+,\cdot,\lt\rbrace`$. The comparisons of $`C,G,H,W`$, the separator consequences of $`2\text{-}\mathsf{RAN}`$, and the stated nonprovability results also have ordinary-language formalizations in $`\lbrace 0,1,+,\cdot,\leq\rbrace`$.
+The underlying development uses the language $`\lbrace 0,1,+,\cdot,x\mapsto2^x,\leq\rbrace`$. The ordinary-language versions of the finite Ramsey theorem use $`\lbrace 0,1,+,\cdot,\lt\rbrace`$. The comparisons of $`C,G,H,W`$, the separator consequences of $`2\text{-}\mathsf{RAN}`$, and the stated nonprovability results also have ordinary-language formalizations in $`\lbrace 0,1,+,\cdot,\leq\rbrace`$.
 
 A two-coloring $`c:[S]^2\to\lbrace0,1\rbrace`$, where $`S\subseteq M`$, is **transitive** if, for every $`x,y,z\in S`$ with $`x\lt y\lt z`$, equality of the colors of $`\lbrace x,y\rbrace`$ and $`\lbrace y,z\rbrace`$ implies that $`\lbrace x,z\rbrace`$ has that same color.
 
@@ -485,11 +485,11 @@ Furthermore,
 \mathrm{Th}_1\bigl(2\text{-}\mathsf{WWKL}_0(1/2)\bigr)=W.
 ```
 
-### One sentence for generalized pigeonhole
+### One sentence for the generalized pigeonhole principle
 
 Fix the universal $`\Sigma_2`$ formula $`U(p,x,y)`$ used in the formalization. In every $`M\models I\Sigma_1`$, each $`\Sigma_2`$-definable binary relation with number parameters is represented by $`U(p,x,y)`$ for a suitable $`p\in M`$.
 
-The sentence $`\Gamma`$ is the generalized pigeonhole instance for $`U`$: for every $`c\in M`$, there is $`b\in M`$ such that, for every $`p\in M`$, the relation $`U(p,x,y)`$ does not define an injection $`[0,b)_M\to[0,c)_M`$. The bound $`b`$ is chosen before $`p`$. Over $`I\Sigma_1`$, this one sentence is equivalent to the full scheme $`\mathsf{GPHP}(\Sigma_2)`$.
+The sentence $`\Gamma`$ is the instance of the generalized pigeonhole principle for $`U`$: for every $`c\in M`$, there is $`b\in M`$ such that, for every $`p\in M`$, the relation $`U(p,x,y)`$ does not define an injection $`[0,b)_M\to[0,c)_M`$. The bound $`b`$ is chosen before $`p`$. Over $`I\Sigma_1`$, this one sentence is equivalent to the full scheme $`\mathsf{GPHP}(\Sigma_2)`$.
 
 ### Half-measure trees
 
