@@ -6,13 +6,15 @@ These Lean 4 proofs compare versions of the finite Ramsey theorem, pigeonhole pr
 
 The main separation theorems address comparison questions posed by Wei Wang in the [Tianyuan 2025 problem collection, Problems 12–13][tianyuan-problems], and in [§7 of *Finite Combinatorics and Fragments of Arithmetic*][wang-questions].
 
-- **The weak pigeonhole principle versus the finite Ramsey theorem for pairs.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$. This gives a negative answer to the $`I\Sigma_n`$ version of the first question in [Problem 12][tianyuan-problems].[^problem12-base]
+- **The weak pigeonhole principle versus the finite Ramsey theorem for pairs.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$.[^wang-ramsey-arrow] This gives a negative answer to the $`I\Sigma_n`$ version of the first question in [Problem 12][tianyuan-problems].[^problem12-base]
 - **The finite Ramsey theorem for pairs versus triples.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{FRT}^{2}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{3}_{2}(\Sigma_{n+1})`$. Thus even the finite Ramsey theorem for pairs with every positive number of colors in the model does not imply the two-color finite Ramsey theorem for triples. This answers the second question in [Problem 12][tianyuan-problems] negatively and establishes the nonimplication from pairs to two-color triples in the broader comparison problem in [Wang, §7][wang-questions].
 - **The generalized pigeonhole principle versus relative 2-randomness.** The first-order consequences of $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ and $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$ are incomparable for both the [tree-test formulation](#randomness-tests) from [Nies–Shafer, Definitions 3.5–3.7][nies-shafer] and the equivalent [ADR formulation][adr]. This answers [Problem 13][tianyuan-problems]; in particular, it answers negatively [Wang's question in §7][wang-questions] whether $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ implies $`\mathsf{GPHP}(\Sigma_2)`$. The upper bound given by the weak pigeonhole principle, established by [BCWWY, Corollary 3.15 and Theorem 4.1][bcwwy], is strict.
 
 The [ADR comparison theorems](Pigeonhole_Principle/ADRProblem13.lean) give a countable model of $`\mathsf{RCA}_0`$ with ADR relative 2-randomness in which both $`\mathsf{GPHP}(\Sigma_2)`$ and $`\mathsf{WPHP}(\Sigma_2)`$ fail. In the other direction, ADR $`2\text{-}\mathsf{RAN}`$ proves the fixed [diagonal separator sentence](#separator-sentences) $`\mathrm{Sep}_{\varphi_{\mathrm d}}`$, which is unprovable in $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$.
 
 The [main results](#main-results) give the precise statements and Lean declarations. A paper presenting these results and their proofs is being prepared.
+
+[^wang-ramsey-arrow]: [Wang, §7][wang-questions] displays the implication $`\mathsf{WPHP}(\Sigma_{n+1})\to\mathsf{FRT}^{e}_{k}(\Sigma_{n+1})`$ over $`I\Sigma_n`$. This arrow is a typographical error, as confirmed by personal communication. The nonimplication formalized here already holds for $`e=k=2`$.
 
 [^problem12-base]: The first question in Problem 12 has $`I\Sigma_{n+1}`$, whereas its surrounding discussion is over $`I\Sigma_n`$. The separation here uses $`I\Sigma_n`$; with $`I\Sigma_{n+1}`$, $`\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$ already follows from induction, as in the [finite Ramsey results](#finite-ramsey-theorem).
 
@@ -51,7 +53,7 @@ For the displayed sets of sentences $`T,U`$, a solid arrow from $`T`$ to $`U`$ m
 
 [BCWWY, Corollary 3.15][bcwwy] proves that $`2\text{-}\mathsf{WWKL}_0(1/2)`$ implies the ADR randomness principle, formalized by `Pigeonhole_Principle.HalfMeasureTrees.ADR.halfWWKL_implies_RAN`. Its converse fails: the first-order consequences of $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$, in either formulation, are strictly below those of $`2\text{-}\mathsf{WWKL}_0(1/2)`$ by `Pigeonhole_Principle.HalfMeasureTrees.ADR.strictly_below_halfWWKL`.
 
-In every model $`(M,\mathcal S)\models\mathsf{RCA}_0`$ and for $`Y,Z\in\mathcal S`$, the two definitions of relative 2-randomness are equivalent. The forward implication is `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_implies_source` in [MeasureConventions.lean](Pigeonhole_Principle/MeasureConventions.lean); the reverse implication is `Pigeonhole_Principle.HalfMeasureTrees.ADR.source_implies_random` in [ADRTreeMeasure.lean](Pigeonhole_Principle/ADRTreeMeasure.lean). The equivalence of the corresponding existence principles is `Pigeonhole_Principle.HalfMeasureTrees.ADR.modelsRAN_iff_source`.
+In every model $`(M,\mathcal S)\models\mathsf{RCA}_0`$ and for $`Y,Z\in\mathcal S`$, the two definitions of relative 2-randomness are equivalent. The theorem `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_implies_source` in [MeasureConventions.lean](Pigeonhole_Principle/MeasureConventions.lean) proves that ADR randomness implies tree-test randomness; `Pigeonhole_Principle.HalfMeasureTrees.ADR.source_implies_random` in [ADRTreeMeasure.lean](Pigeonhole_Principle/ADRTreeMeasure.lean) proves the converse. The equivalence of the corresponding existence principles is `Pigeonhole_Principle.HalfMeasureTrees.ADR.modelsRAN_iff_source`.
 
 
 ## Main results
@@ -128,7 +130,7 @@ The [randomness tests](#randomness-tests), the [sentence for the generalized pig
 | Over $`I\Sigma_1`$, the single sentence $`\Gamma`$, an instance of the generalized pigeonhole principle for a universal $`\Sigma_2`$ formula, is equivalent to the full scheme $`\mathsf{GPHP}(\Sigma_2)`$. | `Pigeonhole_Principle.OrdinaryHenkinBridge.gamma_theory_closure_eq_generalizedPigeonhole` |
 | In every $`(M,\mathcal S)\models\mathsf{RCA}_0`$, for $`Y,Z\in\mathcal S`$, the tree-test and certificate-test definitions of 2-randomness relative to $`Z`$ are equivalent. | `Pigeonhole_Principle.certificate_random_iff_tree_random`; `Pigeonhole_Principle.certificate_random_iff_multitape_tree_random` |
 | In every $`(M,\mathcal S)\models\mathsf{RCA}_0`$, for $`Y,Z\in\mathcal S`$, the tree-test and ADR definitions of 2-randomness relative to $`Z`$ are equivalent. | `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_iff_source` |
-| If $`M\models I\Sigma_1`$ admits an [amenable](#amenable-random-sets) 2-random set $`R\subseteq M`$, there is $`\mathcal S\subseteq\mathcal P(M)`$ with $`(M,\mathcal S)\models\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$. If $`M`$ is countable, $`\mathcal S`$ can be countable. | `Pigeonhole_Principle.OracleMultitape.exists_randomness_expansion_of_amenable_random`; `Pigeonhole_Principle.OracleMultitape.exists_countable_randomness_expansion_of_amenable_random` |
+| If $`M\models I\Sigma_1`$ admits an [amenable](#amenable-random-sets) set $`R\subseteq M`$ that is tree-test 2-random relative to $`\varnothing`$, there is $`\mathcal S\subseteq\mathcal P(M)`$ with $`(M,\mathcal S)\models\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ in both the tree-test and ADR formulations. If $`M`$ is countable, $`\mathcal S`$ can be countable. | `Pigeonhole_Principle.OracleMultitape.exists_randomness_expansion_of_amenable_random`; `Pigeonhole_Principle.OracleMultitape.exists_countable_randomness_expansion_of_amenable_random`; `Pigeonhole_Principle.HalfMeasureTrees.ADR.modelsRAN_iff_source` |
 
 ### Further constructions
 
@@ -156,7 +158,7 @@ In the following table, $`m,r\in\mathbb N`$ satisfy $`m,r\geq1`$. For second-ord
 | $`\mathsf{FRT}^{r}(\Sigma_m)`$ | $`\mathsf{FRT}^{r}_{k}(\Sigma_m)`$ for every positive $`k\in M`$. |
 | $`I\Sigma_m`$ | Induction for $`\Sigma_m`$ formulas with parameters. |
 | $`B\Sigma_m`$ | Collection for $`\Sigma_m`$ formulas with parameters. |
-| $`2\text{-}\mathsf{RAN}`$ (relative 2-randomness principle using tree tests) | For every $`Z\in\mathcal S`$, there is $`Y\in\mathcal S`$ that is [2-random](#randomness-tests) relative to $`Z`$: every relative tree test has a level $`i\in M`$ such that $`Y`$ is a path through none of its trees $`T_{i,j}`$, $`j\in M`$. |
+| $`2\text{-}\mathsf{RAN}`$ (relative 2-randomness principle) | For every $`Z\in\mathcal S`$, there is $`Y\in\mathcal S`$ that is [2-random](#randomness-tests) relative to $`Z`$: every relative tree test has a level $`i\in M`$ such that $`Y`$ is a path through none of its trees $`T_{i,j}`$, $`j\in M`$. The ADR formulation is equivalent over $`\mathsf{RCA}_0`$. |
 | $`2\text{-}\mathsf{WWKL}_0(1/2)`$ | $`\mathsf{RCA}_0`$ plus the assertion that, for every $`Z\in\mathcal S`$, every $`\Delta^0_2(Z)`$ binary tree satisfying the [half-measure condition](#half-measure-trees) has a path in $`\mathcal S`$. |
 
 The formulations of the weak pigeonhole principle and the half-measure tree principle follow [BCWWY, Definitions 2.5 and 3.1][bcwwy]. The cardinality and generalized pigeonhole principles originate in [Kaye, §§3.1–3.2][kaye]; their restrictions by formula complexity and the notation for definable versions of the finite Ramsey theorem follow [Wang, §2][wang-formalizations].
@@ -429,7 +431,7 @@ is coded in $`M`$ and satisfies
 2^i|A|\leq2^\ell.
 ```
 
-The set $`Y`$ is **2-random relative to $`Z`$** if, for every such test, there is $`i\in M`$ with
+The set $`Y`$ is **tree-test 2-random relative to $`Z`$** if, for every such test, there is $`i\in M`$ with
 
 ```math
 (\forall j\in M)\quad\neg(Y\in[T_{i,j}]).
@@ -439,15 +441,17 @@ All programs, indices, computation witnesses, and lengths in this definition ran
 
 Following [Avigad–Dean–Rute (ADR), §3, immediately before Proposition 3.6][adr], $`Y`$ is **ADR 2-random relative to $`Z`$** if every sequence $`(A_i)_{i\in M}`$ of $`\Sigma^0_2(Z)`$ classes with uniformly $`Z`$-computable presentations and $`\mu(A_i)\leq2^{-i}`$ has some $`i\in M`$ with $`Y\notin A_i`$, where measure is interpreted through strict $`\Pi^0_2(Z)`$ presentations of the complements (Lean: `Pigeonhole_Principle.HalfMeasureTrees.ADR.Random`).
 
-In a model of $`\mathsf{RCA}_0`$, `Pigeonhole_Principle.HalfMeasureTrees.ADR.Presentation.exists_shifted_treeTest` matches the tree component $`\bigcup_j[T_{i,j}]`$ with the ADR component $`A_{i+1}`$, leaving slack in the measure bound. Strictness transports finite covers across the bounded family of rows, and synchronizing their computation witnesses uses only $`\Sigma^0_1(Z)`$-collection, available in $`\mathsf{RCA}_0`$.
+For $`Z\in\mathcal S`$ in a model $`(M,\mathcal S)\models\mathsf{RCA}_0`$, `Pigeonhole_Principle.HalfMeasureTrees.ADR.Presentation.exists_shifted_treeTest` matches the tree component $`\bigcup_j[T_{i,j}]`$ with the ADR component $`A_{i+1}`$, leaving slack in the measure bound. Strictness transports finite covers across the bounded family of rows, and synchronizing their computation witnesses uses only $`\Sigma^0_1(Z)`$-collection, available in $`\mathsf{RCA}_0`$.
 
-The **certificate-test definition**, equivalent to the tree-test definition, uses a program $`e\in M`$ with oracle $`Z`$. A certificate $`(\sigma,w)`$, with $`\sigma\in2^{\lt M}`$ and $`w\in M`$, is accepted at level $`i\in M`$ if the program never outputs $`0`$ on input $`(i,\sigma,w,s)`$, for any $`s\in M`$. For every $`i,k\in M`$ and every coded prefix-free list $`(\sigma_h)_{h\in[0,k)_M}`$ with coded witnesses $`(w_h)_{h\in[0,k)_M}`$ accepted at level $`i`$, the test must satisfy
+The **certificate-test definition** uses a program $`e\in M`$ with oracle $`Z`$. A certificate $`(\sigma,w)`$, with $`\sigma\in2^{\lt M}`$ and $`w\in M`$, is accepted at level $`i\in M`$ if the program never outputs $`0`$ on input $`(i,\sigma,w,s)`$, for any $`s\in M`$. For every $`i,k\in M`$ and every coded prefix-free list $`(\sigma_h)_{h\in[0,k)_M}`$ with coded witnesses $`(w_h)_{h\in[0,k)_M}`$ accepted at level $`i`$, the test must satisfy
 
 ```math
 2^i\sum_{h\in[0,k)_M}2^{\ell-|\sigma_h|}\leq2^\ell
 ```
 
-for every $`\ell\in M`$ at least as large as the lengths of the listed strings. All lists, sums, and lengths are computed in $`M`$. A set passes the test if some level $`i\in M`$ has no accepted certificate whose string is an initial segment of the set. In a model of $`\mathsf{RCA}_0`$, passing every certificate test is equivalent to passing every tree test; this holds for both program presentations.
+for every $`\ell\in M`$ at least as large as the lengths of the listed strings. All lists, sums, and lengths are computed in $`M`$. A set passes the test if some level $`i\in M`$ has no accepted certificate whose string is an initial segment of the set.
+
+For $`(M,\mathcal S)\models\mathsf{RCA}_0`$ and $`Y,Z\in\mathcal S`$, the certificate-test, tree-test, and ADR definitions of 2-randomness relative to $`Z`$ are equivalent. Passing the certificate tests is equivalent to tree-test randomness for both oracle programs and oracle multitape Turing machines, by `Pigeonhole_Principle.certificate_random_iff_tree_random` and `Pigeonhole_Principle.certificate_random_iff_multitape_tree_random`; `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_iff_source` gives the ADR equivalence.
 
 ### First-order theories
 
@@ -531,9 +535,9 @@ The formula $`\varphi_{\mathrm d}`$ is obtained from the fixed parameter-free $`
 
 ### Amenable random sets
 
-A set $`R\subseteq M`$ is **amenable** if $`R\cap[0,b)_M`$ is coded in $`M`$ for every $`b\in M`$. Every member of the second-order domain of a model of $`\mathsf{RCA}_0`$ is amenable. The expansion result in the table assumes that $`M\models I\Sigma_1`$ and that $`R`$ is amenable and 2-random relative to $`\varnothing`$, using the [tree tests above](#randomness-tests). It concludes the existence of $`\mathcal S\subseteq\mathcal P(M)`$ satisfying $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$.
+A set $`R\subseteq M`$ is **amenable** if $`R\cap[0,b)_M`$ is coded in $`M`$ for every $`b\in M`$. Every member of the second-order domain of a model of $`\mathsf{RCA}_0`$ is amenable. The expansion result in the table assumes that $`M\models I\Sigma_1`$ and that $`R`$ is amenable and tree-test 2-random relative to $`\varnothing`$, using the [tree tests above](#randomness-tests). It concludes the existence of $`\mathcal S\subseteq\mathcal P(M)`$ satisfying $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ in both the tree-test and ADR formulations.
 
-The cited expansion theorems use oracle multitape tree tests. For the empty oracle, `Pigeonhole_Principle.OracleMultitape.sourceRandom_iff_certificate` and `Pigeonhole_Principle.Randomness.rand_iff_sourceRandom` identify their randomness hypothesis with the program-numbered tree-test definition above; `Pigeonhole_Principle.OracleMultitape.modelsRAN_iff_arithmetic` identifies their conclusions.
+The cited expansion theorems use oracle multitape tree tests. For the empty oracle, `Pigeonhole_Principle.OracleMultitape.sourceRandom_iff_certificate` and `Pigeonhole_Principle.Randomness.rand_iff_sourceRandom` identify their randomness hypothesis with the program-numbered tree-test definition above. The conclusions use `Pigeonhole_Principle.OracleMultitape.modelsRAN_iff_arithmetic` to pass to the tree-test principle and `Pigeonhole_Principle.HalfMeasureTrees.ADR.modelsRAN_iff_source` to pass to the equivalent ADR principle.
 
 ## Programs and universal finite sequences
 
