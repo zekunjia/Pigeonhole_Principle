@@ -2,6 +2,18 @@
 
 These Lean 4 proofs compare finite Ramsey principles, pigeonhole principles, and the first-order consequences of relative 2-randomness in models of arithmetic.
 
+## Questions answered
+
+The main separation theorems resolve comparison problems posed by Wei Wang in the [Tianyuan 2025 problem collection, Problems 12–13][tianyuan-problems], and in [§7 of *Finite Combinatorics and Fragments of Arithmetic*][wang-questions].
+
+- **Weak pigeonhole versus finite Ramsey for pairs.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$. This gives a negative answer to the $`I\Sigma_n`$ version of the first comparison in [Problem 12][tianyuan-problems].[^problem12-base]
+- **Finite Ramsey for pairs versus triples.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{FRT}^{2}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{3}_{2}(\Sigma_{n+1})`$. Thus even the pairs principle with every positive number of colors does not imply the two-color triples principle. This answers the second question in [Problem 12][tianyuan-problems] negatively and settles the pairs-versus-triples case of the broader comparison problem in [Wang, §7][wang-questions].
+- **Generalized pigeonhole versus relative 2-randomness.** Using the [tree-test formulation](#randomness-tests) of 2-randomness from [Nies–Shafer, Definitions 3.5–3.7][nies-shafer], the first-order consequences of $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ and $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$ are incomparable. This answers [Problem 13][tianyuan-problems]; in particular, it answers negatively [Wang's question in §7][wang-questions] whether $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ implies $`\mathsf{GPHP}(\Sigma_2)`$. The weak-pigeonhole upper bound supplied by [BCWWY, Corollary 3.15 and Theorem 4.1][bcwwy] is therefore strict.
+
+The [main results](#main-results) give the precise statements and Lean declarations. A paper presenting these results and their proofs is being prepared.
+
+[^problem12-base]: The first display in Problem 12 has $`I\Sigma_{n+1}`$, whereas its surrounding discussion is over $`I\Sigma_n`$. The separation here uses $`I\Sigma_n`$; with $`I\Sigma_{n+1}`$, $`\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$ already follows from induction, as in the [finite Ramsey results](#finite-ramsey-principles).
+
 ## Diagrams of standard principles
 
 The diagrams use the principles in the [notation table](#notation-and-principles). Solid arrows show implications, and red dashed arrows show nonimplications. An omitted edge carries no assertion.
@@ -570,6 +582,7 @@ import Pigeonhole_Principle
 ## References
 
 - **Avigad–Dean–Rute (ADR).** Jeremy Avigad, Edward T. Dean, and Jason Rute. “Algorithmic randomness, reverse mathematics, and the dominated convergence theorem.” *Annals of Pure and Applied Logic* 163(12) (2012), 1854–1864. [doi:10.1016/j.apal.2012.05.010](https://doi.org/10.1016/j.apal.2012.05.010). [arXiv:1106.0775v3](https://arxiv.org/abs/1106.0775v3). See §3, the definition immediately before Proposition 3.6.
+- **Barmpalias et al. (Tianyuan problems).** George Barmpalias et al. “Open Problems in Computability Theory and Descriptive Set Theory.” Problems presented at the Tianyuan Workshop on Computability Theory and Descriptive Set Theory, 16–20 June 2025. [arXiv:2507.03972v1](https://arxiv.org/abs/2507.03972v1), submitted 5 July 2025. See §5 (Wei Wang), Problems 12–13.
 - **BCWWY.** David Belanger, C. T. Chong, Wei Wang, Tin Lok Wong, and Yue Yang. “Where pigeonhole principles meet König lemmas.” *Transactions of the American Mathematical Society* 374(11) (2021), 8275–8303. [arXiv:1912.03487v1](https://arxiv.org/abs/1912.03487v1), submitted 7 December 2019. Numbered results and definitions cited here follow arXiv v1; see Definitions 2.5 and 3.1, Theorem 2.3, Corollary 3.15, and Theorem 4.1.
 - **Dimitracopoulos–Paris.** C. Dimitracopoulos and J. Paris. “The Pigeonhole Principle and Fragments of Arithmetic.” *Zeitschrift für mathematische Logik und Grundlagen der Mathematik* 32 (1986), 73–80. [doi:10.1002/malq.19860320109](https://doi.org/10.1002/malq.19860320109).
 - **Erdős–Rado.** P. Erdős and R. Rado. “Combinatorial Theorems on Classifications of Subsets of a Given Set.” *Proceedings of the London Mathematical Society*, Series 3, 2(1) (1952), 417–439. [doi:10.1112/plms/s3-2.1.417](https://doi.org/10.1112/plms/s3-2.1.417). See Theorem 1 and its proof, pp. 420–423.
@@ -578,7 +591,7 @@ import Pigeonhole_Principle
 - **Kaye.** Richard Kaye. “The Theory of κ-like Models of Arithmetic.” *Notre Dame Journal of Formal Logic* 36(4) (1995), 547–559. [doi:10.1305/ndjfl/1040136915](https://doi.org/10.1305/ndjfl/1040136915). See §§3.1–3.2, pp. 550–551.
 - **Nies–Shafer.** André Nies and Paul Shafer. “Randomness notions and reverse mathematics.” *The Journal of Symbolic Logic* 85(1) (2020), 271–299. [doi:10.1017/jsl.2019.50](https://doi.org/10.1017/jsl.2019.50). [arXiv:1808.02746](https://arxiv.org/abs/1808.02746). See Definitions 3.5–3.7.
 - **Paris–Kirby.** J. B. Paris and L. A. S. Kirby. “Σₙ-Collection Schemas in Arithmetic.” In *Logic Colloquium ’77*, *Studies in Logic and the Foundations of Mathematics* 96, North-Holland, 1978, 199–209. [doi:10.1016/S0049-237X(08)72003-2](https://doi.org/10.1016/S0049-237X(08)72003-2).
-- **Wang.** Wei Wang. “Finite Combinatorics and Fragments of Arithmetic.” [arXiv:2506.17943v2](https://arxiv.org/abs/2506.17943v2), first posted 2025; revised 2026. See §2, Proposition 3.1(2), (3), (5), and Corollary 5.4.
+- **Wang.** Wei Wang. “Finite Combinatorics and Fragments of Arithmetic.” [arXiv:2506.17943v2](https://arxiv.org/abs/2506.17943v2), first posted 2025; revised 2026. See §2, Proposition 3.1(2), (3), (5), Corollary 5.4, and §7.
 
 [adr]: https://arxiv.org/html/1106.0775v3#S3
 [bcwwy]: https://arxiv.org/html/1912.03487v1
@@ -592,3 +605,5 @@ import Pigeonhole_Principle
 [paris-kirby]: https://doi.org/10.1016/S0049-237X(08)72003-2
 [wang-formalizations]: https://arxiv.org/html/2506.17943v2#S2
 [wang-basics]: https://arxiv.org/html/2506.17943v2#S3
+[wang-questions]: https://arxiv.org/html/2506.17943v2#S7
+[tianyuan-problems]: https://arxiv.org/html/2507.03972v1#S5
