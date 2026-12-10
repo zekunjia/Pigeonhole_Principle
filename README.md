@@ -132,7 +132,7 @@ The [randomness tests](#randomness-tests), the [sentence for the generalized pig
 | In every $`(M,\mathcal S)\models\mathsf{RCA}_0`$, for $`Y,Z\in\mathcal S`$, the tree-test and ADR definitions of 2-randomness relative to $`Z`$ are equivalent. | `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_iff_source` |
 | If $`M\models I\Sigma_1`$ admits an [amenable](#amenable-random-sets) set $`R\subseteq M`$ that is tree-test 2-random relative to $`\varnothing`$, there is $`\mathcal S\subseteq\mathcal P(M)`$ with $`(M,\mathcal S)\models\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ in both the tree-test and ADR formulations. If $`M`$ is countable, $`\mathcal S`$ can be countable. | `Pigeonhole_Principle.OracleMultitape.exists_randomness_expansion_of_amenable_random`; `Pigeonhole_Principle.OracleMultitape.exists_countable_randomness_expansion_of_amenable_random`; `Pigeonhole_Principle.HalfMeasureTrees.ADR.modelsRAN_iff_source` |
 
-[^conidis-slaman-formulation]: Their Definition 1.1 uses limit-computable trees, and §1.3.1 places its interpretation in the context of $`B\Sigma_2`$. For the tree-test and ADR formulations used here, the lower inclusion is proved over $`\mathsf{RCA}_0`$ directly through the [separator scheme](#separator-sentences).
+[^conidis-slaman-formulation]: Conidis–Slaman's Definition 1.1 uses limit-computable trees, and §1.3.1 places its interpretation in the context of $`B\Sigma_2`$. For the tree-test and ADR formulations used here, the lower inclusion is proved over $`\mathsf{RCA}_0`$ directly through the [separator scheme](#separator-sentences).
 
 ### Further constructions
 
