@@ -12,7 +12,7 @@ The main separation theorems address comparison questions posed by Wei Wang in t
 
 The [ADR comparison theorems](Pigeonhole_Principle/ADRProblem13.lean) give a countable model of $`\mathsf{RCA}_0`$ with ADR relative 2-randomness in which both $`\mathsf{GPHP}(\Sigma_2)`$ and $`\mathsf{WPHP}(\Sigma_2)`$ fail. In the other direction, ADR $`2\text{-}\mathsf{RAN}`$ proves the fixed [diagonal separator sentence](#separator-sentences) $`\mathrm{Sep}_{\varphi_{\mathrm d}}`$, which is unprovable in $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$.
 
-The [main results](#main-results) give the precise statements and Lean declarations. A paper presenting these results and their proofs is being prepared.
+The [main results](#main-results) give the precise statements and Lean declarations. A paper presenting these results and their proofs is in preparation.
 
 [^wang-ramsey-arrow]: [Wang, §7][wang-questions] displays the implication $`\mathsf{WPHP}(\Sigma_{n+1})\to\mathsf{FRT}^{e}_{k}(\Sigma_{n+1})`$ over $`I\Sigma_n`$. This arrow is a typographical error, as confirmed by personal communication. The nonimplication formalized here already holds for $`e=k=2`$.
 
