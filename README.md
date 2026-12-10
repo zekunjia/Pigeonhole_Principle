@@ -1,6 +1,6 @@
 # Definable colorings and injections in arithmetic
 
-These Lean 4 proofs compare versions of the finite Ramsey theorem, pigeonhole principles, and the first-order consequences of relative 2-randomness in models of arithmetic. Here $`2\text{-}\mathsf{RAN}`$ denotes the [Nies–Shafer tree-test formulation](#randomness-tests); ADR randomness is named explicitly.
+These Lean 4 proofs compare versions of the finite Ramsey theorem, pigeonhole principles, and the first-order consequences of relative 2-randomness in models of arithmetic. The formalization uses the [Nies–Shafer tree-test formulation](#randomness-tests) of $`2\text{-}\mathsf{RAN}`$ and proves its equivalence over $`\mathsf{RCA}_0`$ with the Avigad–Dean–Rute (ADR) formulation.
 
 ## Comparison results and published questions
 
@@ -8,9 +8,9 @@ The main separation theorems address comparison questions posed by Wei Wang in t
 
 - **The weak pigeonhole principle versus the finite Ramsey theorem for pairs.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{WPHP}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$. This gives a negative answer to the $`I\Sigma_n`$ version of the first question in [Problem 12][tianyuan-problems].[^problem12-base]
 - **The finite Ramsey theorem for pairs versus triples.** For every $`n\in\mathbb N`$ with $`n\geq1`$, $`I\Sigma_n+\mathsf{FRT}^{2}(\Sigma_{n+1})\nvdash\mathsf{FRT}^{3}_{2}(\Sigma_{n+1})`$. Thus even the finite Ramsey theorem for pairs with every positive number of colors in the model does not imply the two-color finite Ramsey theorem for triples. This answers the second question in [Problem 12][tianyuan-problems] negatively and establishes the nonimplication from pairs to two-color triples in the broader comparison problem in [Wang, §7][wang-questions].
-- **The generalized pigeonhole principle versus relative 2-randomness.** For the [tree-test formulation](#randomness-tests) from [Nies–Shafer, Definitions 3.5–3.7][nies-shafer], the first-order consequences of $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ and $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$ are incomparable, and the weak pigeonhole principle gives a strict upper bound for this tree-test consequence set. These results establish the Nies–Shafer versions of the comparisons in [Problem 13][tianyuan-problems] and [Wang, §7][wang-questions].
+- **The generalized pigeonhole principle versus relative 2-randomness.** The first-order consequences of $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ and $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$ are incomparable for both the [tree-test formulation](#randomness-tests) from [Nies–Shafer, Definitions 3.5–3.7][nies-shafer] and the equivalent [ADR formulation][adr]. This answers [Problem 13][tianyuan-problems]; in particular, it answers negatively [Wang's question in §7][wang-questions] whether $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ implies $`\mathsf{GPHP}(\Sigma_2)`$. The upper bound given by the weak pigeonhole principle, established by [BCWWY, Corollary 3.15 and Theorem 4.1][bcwwy], is strict.
 
-For the [Avigad–Dean–Rute (ADR) formulation][adr] used by [BCWWY][bcwwy], [MeasureConventions.lean](Pigeonhole_Principle/MeasureConventions.lean) proves the implication to tree-test randomness. This transfers the [separator result](#separator-sentences): over $`\mathsf{RCA}_0`$, ADR $`2\text{-}\mathsf{RAN}`$ proves $`\mathrm{Sep}_{\varphi_{\mathrm d}}`$, which is unprovable in $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$. The current countermodel is proved to satisfy tree-test randomness; it does not establish the ADR nonimplications to $`\mathsf{GPHP}(\Sigma_2)`$ or $`\mathsf{WPHP}(\Sigma_2)`$.
+The [ADR comparison theorems](Pigeonhole_Principle/ADRProblem13.lean) give a countable model of $`\mathsf{RCA}_0`$ with ADR relative 2-randomness in which both $`\mathsf{GPHP}(\Sigma_2)`$ and $`\mathsf{WPHP}(\Sigma_2)`$ fail. In the other direction, ADR $`2\text{-}\mathsf{RAN}`$ proves the fixed [diagonal separator sentence](#separator-sentences) $`\mathrm{Sep}_{\varphi_{\mathrm d}}`$, which is unprovable in $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$.
 
 The [main results](#main-results) give the precise statements and Lean declarations. A paper presenting these results and their proofs is being prepared.
 
@@ -41,17 +41,17 @@ In $`\mathsf{FRT}^{2}(\Sigma_{n+1})`$, the number of colors ranges over every po
 
 ### First-order consequence diagram
 
-Each node is a set of provable sentences in the ordinary first-order language $`\lbrace0,1,+,\cdot,\leq\rbrace`$. The notation $`\mathrm{Cn}`$ denotes deductive closure, and $`\mathrm{Th}_1`$ denotes the first-order consequences of a second-order theory, as in [first-order theories](#first-order-theories). The randomness node $`H`$ uses tree-test $`2\text{-}\mathsf{RAN}`$.
+Each node is a set of provable sentences in the ordinary first-order language $`\lbrace0,1,+,\cdot,\leq\rbrace`$. The notation $`\mathrm{Cn}`$ denotes deductive closure, and $`\mathrm{Th}_1`$ denotes the first-order consequences of a second-order theory, as in [first-order theories](#first-order-theories). The randomness node $`H`$ is the same for the tree-test and ADR formulations of $`2\text{-}\mathsf{RAN}`$.
 
 For the displayed sets of sentences $`T,U`$, a solid arrow from $`T`$ to $`U`$ means $`U\subsetneq T`$; a red dashed arrow means $`\neg(U\subseteq T)`$. Thus all four downward inclusions are strict, and the two middle sets are incomparable.
 
-![The first-order consequence sets form a diamond: the weak pigeonhole principle is at the top, the generalized pigeonhole principle and tree-test relative 2-randomness are incomparable in the middle, and the cardinality principle is at the bottom.](docs/diagrams/randomness_consequences.svg)
+![The first-order consequence sets form a diamond: the weak pigeonhole principle is at the top, the generalized pigeonhole principle and relative 2-randomness, in either the tree-test or ADR formulation, are incomparable in the middle, and the cardinality principle is at the bottom.](docs/diagrams/randomness_consequences.svg)
 
 `Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences`
 
-[BCWWY, Corollary 3.15][bcwwy] proves that $`2\text{-}\mathsf{WWKL}_0(1/2)`$ implies the ADR randomness principle. The measure-convention bridge below yields its tree-test consequence; the tree-test implication is formalized by `Pigeonhole_Principle.HalfMeasureTrees.halfWWKL_implies_RAN`. The tree-test theory $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ does not imply $`2\text{-}\mathsf{WWKL}_0(1/2)`$, since its first-order consequence set is strictly smaller.
+[BCWWY, Corollary 3.15][bcwwy] proves that $`2\text{-}\mathsf{WWKL}_0(1/2)`$ implies the ADR randomness principle, formalized by `Pigeonhole_Principle.HalfMeasureTrees.ADR.halfWWKL_implies_RAN`. Its converse fails: the first-order consequences of $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$, in either formulation, are strictly below those of $`2\text{-}\mathsf{WWKL}_0(1/2)`$ by `Pigeonhole_Principle.HalfMeasureTrees.ADR.strictly_below_halfWWKL`.
 
-The application of BCWWY's Corollary 3.15 to this [tree-test formulation](#randomness-tests) is justified by [MeasureConventions.lean](Pigeonhole_Principle/MeasureConventions.lean). In every model $`(M,\mathcal S)\models\mathsf{RCA}_0`$ and for $`Y,Z\in\mathcal S`$, `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_implies_source` proves that [Avigad–Dean–Rute (ADR) 2-randomness][adr] of $`Y`$ relative to $`Z`$ implies tree-test 2-randomness. The underlying test translation is `Pigeonhole_Principle.HalfMeasureTrees.ADR.measure_conventions`.
+In every model $`(M,\mathcal S)\models\mathsf{RCA}_0`$ and for $`Y,Z\in\mathcal S`$, the two definitions of relative 2-randomness are equivalent. The forward implication is `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_implies_source` in [MeasureConventions.lean](Pigeonhole_Principle/MeasureConventions.lean); the reverse implication is `Pigeonhole_Principle.HalfMeasureTrees.ADR.source_implies_random` in [ADRTreeMeasure.lean](Pigeonhole_Principle/ADRTreeMeasure.lean). The equivalence of the corresponding existence principles is `Pigeonhole_Principle.HalfMeasureTrees.ADR.modelsRAN_iff_source`.
 
 
 ## Main results
@@ -111,14 +111,15 @@ Fix $`n\in\mathbb N`$ with $`n\geq1`$ and $`M\models I\Sigma_n`$. In the rows in
 
 ### Relative 2-randomness and first-order theories
 
-The [randomness tests](#randomness-tests), the [sentence for the generalized pigeonhole principle](#one-sentence-for-the-generalized-pigeonhole-principle) $`\Gamma`$, the theories $`C,G,H,W`$, and the separator sentences $`\mathrm{Sep}_\varphi`$ are defined in [first-order consequences of randomness](#first-order-consequences-of-randomness). Inclusions here compare provable first-order consequences. In this table, $`2\text{-}\mathsf{RAN}`$ and $`H`$ use the tree-test formulation.
+The [randomness tests](#randomness-tests), the [sentence for the generalized pigeonhole principle](#one-sentence-for-the-generalized-pigeonhole-principle) $`\Gamma`$, the theories $`C,G,H,W`$, and the separator sentences $`\mathrm{Sep}_\varphi`$ are defined in [first-order consequences of randomness](#first-order-consequences-of-randomness). Inclusions here compare provable first-order consequences. The tree-test and ADR formulations give the same $`2\text{-}\mathsf{RAN}`$ models over $`\mathsf{RCA}_0`$ and the same consequence set $`H`$.
 
 | Result | Lean declaration |
 | --- | --- |
-| There is a countable $`(M,\mathcal S)\models\mathsf{RCA}_0+2\text{-}\mathsf{RAN}+\neg\mathsf{GPHP}(\Sigma_2)`$. One fixed $`\Sigma_2`$ formula $`\theta`$ and $`c\in M`$ satisfy: for every $`b\in M`$, some $`p\in M`$ makes $`\theta_p`$ define an injection $`[0,b)_M\to[0,c)_M`$. | `Pigeonhole_Principle.Randomness.exists_randomness_model_without_generalizedPigeonhole`; `Pigeonhole_Principle.Randomness.universalGraphFormula_sigma2` |
+| There is a countable $`(M,\mathcal S)\models\mathsf{RCA}_0+2\text{-}\mathsf{RAN}+\neg\mathsf{GPHP}(\Sigma_2)+\neg\mathsf{WPHP}(\Sigma_2)`$, with randomness in both the tree-test and ADR formulations. One fixed $`\Sigma_2`$ formula $`\theta`$ and $`c\in M`$ satisfy: for every $`b\in M`$, some $`p\in M`$ makes $`\theta_p`$ define an injection $`[0,b)_M\to[0,c)_M`$. | `Pigeonhole_Principle.HalfMeasureTrees.ADR.exists_model_without_generalizedPigeonhole_and_weakPigeonhole`; `Pigeonhole_Principle.Randomness.universalGraphFormula_sigma2` |
 | $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ proves $`\mathrm{Sep}_\varphi`$ for every $`\Sigma_2`$ formula $`\varphi(u,a,j,z)`$. | `Pigeonhole_Principle.OrdinaryHenkinBridge.randomness_proves_separator_sentence` |
 | There is a $`\Sigma_2`$ formula $`\varphi_{\mathrm d}(u,a,j,z)`$ and a countable $`M\models I\Sigma_1+\mathsf{GPHP}(\Sigma_2)+\neg\mathrm{Sep}_{\varphi_{\mathrm d}}`$. | `Pigeonhole_Principle.SeparatorDiagonal.exists_generalizedPigeonhole_model_without_diagonal_separator`; `Pigeonhole_Principle.SeparatorDiagonal.diagonalFormula_sigma` |
 | $`G`$ and $`H`$ are incomparable: $`\Gamma\in G\setminus H`$ and $`\mathrm{Sep}_{\varphi_{\mathrm d}}\in H\setminus G`$, for the diagonal formula $`\varphi_{\mathrm d}`$ above. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.generalizedPigeonhole_randomness_incomparable_diagonal` |
+| The ordinary first-order sentences valid in every $`\mathsf{RCA}_0`$ model with ADR relative 2-randomness are exactly $`H`$. They are incomparable with $`G`$, with the same fixed witnesses. | `Pigeonhole_Principle.HalfMeasureTrees.ADR.firstOrderConsequences_eq`; `Pigeonhole_Principle.HalfMeasureTrees.ADR.generalizedPigeonhole_randomness_incomparable` |
 | $`C\subsetneq H\subsetneq W`$. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences` |
 | $`C\subsetneq G\subsetneq W`$. **Source:** [Wang, Corollary 5.4][wang], specialized to $`n=1`$. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences` |
 | $`\mathrm{Th}_1(2\text{-}\mathsf{WWKL}_0(1/2))=W`$. In particular, $`H\subsetneq\mathrm{Th}_1(2\text{-}\mathsf{WWKL}_0(1/2))`$. **Source for the equality:** [BCWWY, Theorem 4.1][bcwwy]. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences` |
@@ -126,6 +127,7 @@ The [randomness tests](#randomness-tests), the [sentence for the generalized pig
 | Over $`I\Sigma_1`$, the separator scheme is equivalent to one fixed separator sentence and implies $`\mathsf{CARD}(\Sigma_2)`$. | `Pigeonhole_Principle.OrdinaryHenkinBridge.universal_separator_theory_closure_eq_separator_theory`; `Pigeonhole_Principle.OrdinaryHenkinBridge.separator_theory_proves_cardinality` |
 | Over $`I\Sigma_1`$, the single sentence $`\Gamma`$, an instance of the generalized pigeonhole principle for a universal $`\Sigma_2`$ formula, is equivalent to the full scheme $`\mathsf{GPHP}(\Sigma_2)`$. | `Pigeonhole_Principle.OrdinaryHenkinBridge.gamma_theory_closure_eq_generalizedPigeonhole` |
 | In every $`(M,\mathcal S)\models\mathsf{RCA}_0`$, for $`Y,Z\in\mathcal S`$, the tree-test and certificate-test definitions of 2-randomness relative to $`Z`$ are equivalent. | `Pigeonhole_Principle.certificate_random_iff_tree_random`; `Pigeonhole_Principle.certificate_random_iff_multitape_tree_random` |
+| In every $`(M,\mathcal S)\models\mathsf{RCA}_0`$, for $`Y,Z\in\mathcal S`$, the tree-test and ADR definitions of 2-randomness relative to $`Z`$ are equivalent. | `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_iff_source` |
 | If $`M\models I\Sigma_1`$ admits an [amenable](#amenable-random-sets) 2-random set $`R\subseteq M`$, there is $`\mathcal S\subseteq\mathcal P(M)`$ with $`(M,\mathcal S)\models\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$. If $`M`$ is countable, $`\mathcal S`$ can be countable. | `Pigeonhole_Principle.OracleMultitape.exists_randomness_expansion_of_amenable_random`; `Pigeonhole_Principle.OracleMultitape.exists_countable_randomness_expansion_of_amenable_random` |
 
 ### Further constructions
@@ -437,6 +439,8 @@ All programs, indices, computation witnesses, and lengths in this definition ran
 
 Following [Avigad–Dean–Rute (ADR), §3, immediately before Proposition 3.6][adr], $`Y`$ is **ADR 2-random relative to $`Z`$** if every sequence $`(A_i)_{i\in M}`$ of $`\Sigma^0_2(Z)`$ classes with uniformly $`Z`$-computable presentations and $`\mu(A_i)\leq2^{-i}`$ has some $`i\in M`$ with $`Y\notin A_i`$, where measure is interpreted through strict $`\Pi^0_2(Z)`$ presentations of the complements (Lean: `Pigeonhole_Principle.HalfMeasureTrees.ADR.Random`).
 
+In a model of $`\mathsf{RCA}_0`$, `Pigeonhole_Principle.HalfMeasureTrees.ADR.Presentation.exists_shifted_treeTest` matches the tree component $`\bigcup_j[T_{i,j}]`$ with the ADR component $`A_{i+1}`$, leaving slack in the measure bound. Strictness transports finite covers across the bounded family of rows, and synchronizing their computation witnesses uses only $`\Sigma^0_1(Z)`$-collection, available in $`\mathsf{RCA}_0`$.
+
 The **certificate-test definition**, equivalent to the tree-test definition, uses a program $`e\in M`$ with oracle $`Z`$. A certificate $`(\sigma,w)`$, with $`\sigma\in2^{\lt M}`$ and $`w\in M`$, is accepted at level $`i\in M`$ if the program never outputs $`0`$ on input $`(i,\sigma,w,s)`$, for any $`s\in M`$. For every $`i,k\in M`$ and every coded prefix-free list $`(\sigma_h)_{h\in[0,k)_M}`$ with coded witnesses $`(w_h)_{h\in[0,k)_M}`$ accepted at level $`i`$, the test must satisfy
 
 ```math
@@ -465,7 +469,9 @@ H=\mathrm{Th}_1\bigl(\mathsf{RCA}_0+2\text{-}\mathsf{RAN}\bigr).
 W=\mathrm{Cn}\bigl(I\Sigma_1+\mathsf{WPHP}(\Sigma_2)\bigr).
 ```
 
-Here $`H`$ uses the [tree-test formulation](#randomness-tests) of $`2\text{-}\mathsf{RAN}`$. In these definitions, the schemes for $`C,G,W`$ use strictly prenex $`\Sigma_2`$ formulas in the language with $`2^x`$. Lean translates the displayed theories into $`\lbrace0,1,+,\cdot,\leq\rbrace`$, with the ordinary $`I\Sigma_1`$ base, using `Pigeonhole_Principle.OrdinaryRelative.ordinaryFirstOrderTheory`, and takes their ordinary first-order consequences. The translation preserves provability by `Pigeonhole_Principle.OrdinaryHenkinBridge.calculusProvable_firstOrder_iff`.
+The syntax defining $`H`$ uses the [tree-test formulation](#randomness-tests) of $`2\text{-}\mathsf{RAN}`$. The theorem `Pigeonhole_Principle.HalfMeasureTrees.ADR.holds_ordinaryRanSentence` proves that this same checked sentence expresses the ADR existence principle over $`\mathsf{RCA}_0`$. Independently defining the ADR first-order consequences by truth in all its $`\mathsf{RCA}_0`$ models, `Pigeonhole_Principle.HalfMeasureTrees.ADR.firstOrderConsequences_eq` identifies them with $`H`$ by soundness and completeness. Thus both formulations have the displayed provable first-order consequences.
+
+In these definitions, the schemes for $`C,G,W`$ use strictly prenex $`\Sigma_2`$ formulas in the language with $`2^x`$. Lean translates the displayed theories into $`\lbrace0,1,+,\cdot,\leq\rbrace`$, with the ordinary $`I\Sigma_1`$ base, using `Pigeonhole_Principle.OrdinaryRelative.ordinaryFirstOrderTheory`, and takes their ordinary first-order consequences. The translation preserves provability by `Pigeonhole_Principle.OrdinaryHenkinBridge.calculusProvable_firstOrder_iff`.
 
 The theories $`G`$ and $`H`$ are incomparable. The witnesses are $`\Gamma\in G\setminus H`$, defined below, and $`\mathrm{Sep}_{\varphi_{\mathrm d}}\in H\setminus G`$, for the [diagonal separator formula](#separator-sentences).
 
@@ -515,7 +521,7 @@ for every $`j\in M`$, with totality for cofinally many $`j\in M`$. Thus the same
 
 In ordinary-language consequence statements, $`\mathrm{Sep}_\varphi`$ denotes the translation of the complete separator sentence, `Pigeonhole_Principle.OrdinaryRelative.ordinarySeparatorSentence φ`; its interpretation over $`I\Sigma_1`$ is given by `Pigeonhole_Principle.OrdinaryRelative.holds_ordinarySeparatorSentence`.
 
-The separator scheme consists of these sentences for all $`\varphi\in\Sigma_2`$. It is implied by $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$. Over $`I\Sigma_1`$, it is equivalent to one fixed instance and implies $`\mathsf{CARD}(\Sigma_2)`$. The separator implication also holds for ADR randomness over $`\mathsf{RCA}_0`$, by `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_implies_source` together with `Pigeonhole_Principle.Randomness.separator_sentence_of_randomness`.
+The separator scheme consists of these sentences for all $`\varphi\in\Sigma_2`$. It is implied by $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$. Over $`I\Sigma_1`$, it is equivalent to one fixed instance and implies $`\mathsf{CARD}(\Sigma_2)`$. The ADR implication is `Pigeonhole_Principle.HalfMeasureTrees.ADR.separator_sentence_of_randomness`; `Pigeonhole_Principle.HalfMeasureTrees.ADR.diagonal_separator_consequence_and_not_provable` states explicitly that the diagonal separator is an ADR first-order consequence unprovable from $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$.
 
 The countermodel construction supplies one fixed diagonal formula $`\varphi_{\mathrm d}(u,a,j,z)\in\Sigma_2`$ for which $`\mathrm{Sep}_{\varphi_{\mathrm d}}`$ fails in a countable model of $`I\Sigma_1+\mathsf{GPHP}(\Sigma_2)`$. This is the sentence in $`H\setminus G`$ named in the result table.
 
