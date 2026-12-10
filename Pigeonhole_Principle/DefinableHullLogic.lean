@@ -1,5 +1,15 @@
 module
 
+/-
+Portions adapted from google-deepmind/formal-papers (PaperLib),
+PaperLib/Logic/ReverseMathematics/ElementaryCut.lean,
+revision 91adefe6461210c45db016e24d90cbff62062886.
+Local adaptation: the bounded-formula transfer proof uses Skolem witnesses
+for definable hulls in place of the downward closure of `ElemCut`.
+The adapted portions are licensed under Apache-2.0; see vendor/PaperLib/LICENSE
+and THIRD_PARTY_NOTICES.md for the license and declaration-level provenance.
+-/
+
 public import Pigeonhole_Principle.DefinableHullArithmetic
 public import Pigeonhole_Principle.ElementaryEmbeddings
 import Mathlib.Tactic.FinCases

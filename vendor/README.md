@@ -9,3 +9,5 @@ The following directories contain the imported source files and their upstream l
 | TauCeti | [TauCetiProject/TauCeti @ d91980bdc255](https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0) | [Apache-2.0](TauCeti/LICENSE) |
 
 The vendored `.lean` files and upstream license files are unmodified. Only the imported `lakefile.toml` files differ from their upstream versions: all pin Mathlib to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`; PaperLib uses the local TauCeti path; and unused dependencies, targets, drivers, and Lean options were removed. Foundation's library glob was also set to `Foundation.*`. Each modified configuration carries a change notice.
+
+Code adapted into the project's own modules is documented separately in [Third-party source adaptations](../THIRD_PARTY_NOTICES.md), with the upstream declarations, local changes, and applicable license notices.

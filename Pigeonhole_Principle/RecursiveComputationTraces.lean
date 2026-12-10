@@ -1,5 +1,15 @@
 module
 
+/-
+Portions adapted from google-deepmind/formal-papers (PaperLib),
+PaperLib/Logic/ReverseMathematics/ArithmeticalComprehension.lean,
+revision 91adefe6461210c45db016e24d90cbff62062886.
+Local adaptations: recursion and minimization trace proofs use `Nat.Partrec.Code`
+in place of oracle codes; the coded trace uses `ExpArith.seqAt`.
+The adapted portions are licensed under Apache-2.0; see vendor/PaperLib/LICENSE
+and THIRD_PARTY_NOTICES.md for the license and declaration-level provenance.
+-/
+
 public import Pigeonhole_Principle.NaturalFormulaDefinability
 public import Mathlib.Computability.PartrecCode
 public import Mathlib.Data.List.GetD

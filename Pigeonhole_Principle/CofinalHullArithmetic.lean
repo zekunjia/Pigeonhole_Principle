@@ -1,5 +1,15 @@
 module
 
+/-
+Portions adapted from google-deepmind/formal-papers (PaperLib),
+PaperLib/Logic/ReverseMathematics/ElementaryCut.lean,
+revision 91adefe6461210c45db016e24d90cbff62062886.
+Local adaptations: the `ElemCut` arithmetic structure, term evaluation, and
+bounded-formula transfer proofs are generalized to cofinal hulls.
+The adapted portions are licensed under Apache-2.0; see vendor/PaperLib/LICENSE
+and THIRD_PARTY_NOTICES.md for the license and declaration-level provenance.
+-/
+
 public import Pigeonhole_Principle.Cuts
 public import Pigeonhole_Principle.PreservationTasks
 

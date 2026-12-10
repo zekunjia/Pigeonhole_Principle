@@ -1,5 +1,16 @@
 module
 
+/-
+Portions adapted from FormalizedFormalLogic/Foundation,
+Foundation/FirstOrder/Arithmetic/PeanoMinus/Basic.lean,
+revision 1a233b4f9b1ca44146563c55fa36c5567dd9fab9.
+Copyright 2026 Formalized Formal Logic
+Local adaptation: `PeanoMinus.models_PeanoMinus` for the natural numbers is
+generalized to the ordered arithmetic structures used by the expansion bridge.
+The adapted portions are licensed under Apache-2.0; see vendor/Foundation/LICENSE
+and THIRD_PARTY_NOTICES.md for the license and declaration-level provenance.
+-/
+
 public import Pigeonhole_Principle.OrdinaryHenkinArithmetic
 public import Pigeonhole_Principle.OrdinaryRelativeFullElimination
 public import Pigeonhole_Principle.FullArithmeticDefinability

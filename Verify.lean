@@ -64,3 +64,17 @@ run_cmd do
 #print axioms Pigeonhole_Principle.FirstOrderComparison.Ordinary.halfWWKL_first_order
 #print axioms Pigeonhole_Principle.FirstOrderComparison.Ordinary.fixed_wphp_not_mem_h
 #print axioms Pigeonhole_Principle.FirstOrderComparison.Ordinary.rca0_ran_does_not_prove_wphp
+
+-- ADR randomness, its tree-test equivalence, and the Problem 13 comparisons.
+#print axioms Pigeonhole_Principle.HalfMeasureTrees.ADR.random_iff_source
+#print axioms Pigeonhole_Principle.HalfMeasureTrees.ADR.modelsRAN_iff_source
+#print axioms Pigeonhole_Principle.HalfMeasureTrees.ADR.holds_ordinaryRanSentence
+#print axioms Pigeonhole_Principle.HalfMeasureTrees.ADR.firstOrderConsequences_eq
+#print axioms Pigeonhole_Principle.HalfMeasureTrees.ADR.exists_model_without_generalizedPigeonhole_and_weakPigeonhole
+#print axioms Pigeonhole_Principle.HalfMeasureTrees.ADR.separator_sentence_of_randomness
+#print axioms Pigeonhole_Principle.HalfMeasureTrees.ADR.diagonal_separator_consequence_and_not_provable
+#print axioms Pigeonhole_Principle.HalfMeasureTrees.ADR.generalizedPigeonhole_randomness_incomparable
+#print axioms Pigeonhole_Principle.HalfMeasureTrees.ADR.strict_firstOrder_bounds
+#print axioms Pigeonhole_Principle.HalfMeasureTrees.ADR.fixed_wphp_not_consequence
+#print axioms Pigeonhole_Principle.HalfMeasureTrees.ADR.halfWWKL_implies_RAN
+#print axioms Pigeonhole_Principle.HalfMeasureTrees.ADR.strictly_below_halfWWKL

@@ -1,5 +1,15 @@
 module
 
+/-
+Portions adapted from google-deepmind/formal-papers (PaperLib),
+PaperLib/Logic/ReverseMathematics/ElementaryCut.lean,
+revision 91adefe6461210c45db016e24d90cbff62062886.
+Local adaptation: `HyperNat.instExpArithHyperNat` is generalized to arbitrary
+`ExpArith` models, index types, and ultrafilters.
+The adapted portions are licensed under Apache-2.0; see vendor/PaperLib/LICENSE
+and THIRD_PARTY_NOTICES.md for the license and declaration-level provenance.
+-/
+
 public import Pigeonhole_Principle.CodedChoice
 public import Mathlib.Order.Filter.Germ.Basic
 public import Mathlib.Order.Filter.Ultrafilter.Basic
