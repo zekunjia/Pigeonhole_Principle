@@ -14,7 +14,7 @@ The [ADR comparison theorems](Pigeonhole_Principle/ADRProblem13.lean) give a cou
 
 The [main results](#main-results) give the precise statements and Lean declarations. A paper presenting these results and their proofs is in preparation.
 
-[^wang-ramsey-arrow]: [Wang, §7][wang-questions] displays the implication $`\mathsf{WPHP}(\Sigma_{n+1})\to\mathsf{FRT}^{e}_{k}(\Sigma_{n+1})`$ over $`I\Sigma_n`$. This arrow is a typographical error, as confirmed by personal communication. The nonimplication formalized here already holds for $`e=k=2`$.
+[^wang-ramsey-arrow]: [Wang, §7][wang-questions] displays the implication $`\mathsf{WPHP}(\Sigma_{n+1})\to\mathsf{FRT}^{e}_{k}(\Sigma_{n+1})`$ over $`I\Sigma_n`$. This arrow is a typographical error, as confirmed by Wei Wang (personal communication). The nonimplication formalized here already holds for $`e=k=2`$.
 
 [^problem12-base]: The first question in Problem 12 has $`I\Sigma_{n+1}`$, whereas its surrounding discussion is over $`I\Sigma_n`$. The separation here uses $`I\Sigma_n`$; with $`I\Sigma_{n+1}`$, $`\mathsf{FRT}^{2}_{2}(\Sigma_{n+1})`$ already follows from induction, as in the [finite Ramsey results](#finite-ramsey-theorem).
 
@@ -122,7 +122,7 @@ The [randomness tests](#randomness-tests), the [sentence for the generalized pig
 | There is a $`\Sigma_2`$ formula $`\varphi_{\mathrm d}(u,a,j,z)`$ and a countable $`M\models I\Sigma_1+\mathsf{GPHP}(\Sigma_2)+\neg\mathrm{Sep}_{\varphi_{\mathrm d}}`$. | `Pigeonhole_Principle.SeparatorDiagonal.exists_generalizedPigeonhole_model_without_diagonal_separator`; `Pigeonhole_Principle.SeparatorDiagonal.diagonalFormula_sigma` |
 | $`G`$ and $`H`$ are incomparable: $`\Gamma\in G\setminus H`$ and $`\mathrm{Sep}_{\varphi_{\mathrm d}}\in H\setminus G`$, for the diagonal formula $`\varphi_{\mathrm d}`$ above. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.generalizedPigeonhole_randomness_incomparable_diagonal` |
 | The ordinary first-order sentences valid in every $`\mathsf{RCA}_0`$ model with ADR relative 2-randomness are exactly $`H`$. They are incomparable with $`G`$, with the same fixed witnesses. | `Pigeonhole_Principle.HalfMeasureTrees.ADR.firstOrderConsequences_eq`; `Pigeonhole_Principle.HalfMeasureTrees.ADR.generalizedPigeonhole_randomness_incomparable` |
-| $`C\subsetneq H\subsetneq W`$. **Source for $`C\subseteq H`$:** [Conidis–Slaman, §2 and Theorem 3.3][conidis-slaman]. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences` |
+| $`C\subsetneq H\subsetneq W`$. **Source for $`C\subseteq H`$:** [Conidis–Slaman, §2 and Theorem 3.3][conidis-slaman], for their formalization of 2-randomness.[^conidis-slaman-formulation] | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences` |
 | $`C\subsetneq G\subsetneq W`$. **Source:** [Wang, Corollary 5.4][wang], specialized to $`n=1`$. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences` |
 | $`\mathrm{Th}_1(2\text{-}\mathsf{WWKL}_0(1/2))=W`$. In particular, $`H\subsetneq\mathrm{Th}_1(2\text{-}\mathsf{WWKL}_0(1/2))`$. **Source for the equality:** [BCWWY, Theorem 4.1][bcwwy]. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.strict_theory_bounds_and_halfWWKL_consequences` |
 | $`\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ does not prove $`\mathsf{WPHP}(\Sigma_2)`$; a fixed instance is unprovable. | `Pigeonhole_Principle.FirstOrderComparison.Ordinary.rca0_ran_does_not_prove_wphp`; `Pigeonhole_Principle.FirstOrderComparison.Ordinary.fixed_wphp_not_mem_h` |
@@ -131,6 +131,8 @@ The [randomness tests](#randomness-tests), the [sentence for the generalized pig
 | In every $`(M,\mathcal S)\models\mathsf{RCA}_0`$, for $`Y,Z\in\mathcal S`$, the tree-test and certificate-test definitions of 2-randomness relative to $`Z`$ are equivalent. | `Pigeonhole_Principle.certificate_random_iff_tree_random`; `Pigeonhole_Principle.certificate_random_iff_multitape_tree_random` |
 | In every $`(M,\mathcal S)\models\mathsf{RCA}_0`$, for $`Y,Z\in\mathcal S`$, the tree-test and ADR definitions of 2-randomness relative to $`Z`$ are equivalent. | `Pigeonhole_Principle.HalfMeasureTrees.ADR.random_iff_source` |
 | If $`M\models I\Sigma_1`$ admits an [amenable](#amenable-random-sets) set $`R\subseteq M`$ that is tree-test 2-random relative to $`\varnothing`$, there is $`\mathcal S\subseteq\mathcal P(M)`$ with $`(M,\mathcal S)\models\mathsf{RCA}_0+2\text{-}\mathsf{RAN}`$ in both the tree-test and ADR formulations. If $`M`$ is countable, $`\mathcal S`$ can be countable. | `Pigeonhole_Principle.OracleMultitape.exists_randomness_expansion_of_amenable_random`; `Pigeonhole_Principle.OracleMultitape.exists_countable_randomness_expansion_of_amenable_random`; `Pigeonhole_Principle.HalfMeasureTrees.ADR.modelsRAN_iff_source` |
+
+[^conidis-slaman-formulation]: Their Definition 1.1 uses limit-computable trees, and §1.3.1 places its interpretation in the context of $`B\Sigma_2`$. For the tree-test and ADR formulations used here, the lower inclusion is proved over $`\mathsf{RCA}_0`$ directly through the [separator scheme](#separator-sentences).
 
 ### Further constructions
 
@@ -593,14 +595,14 @@ import Pigeonhole_Principle
 
 ## Source acknowledgments
 
-[Third-party source adaptations](THIRD_PARTY_NOTICES.md) records the upstream sources, adapted declarations, and modification notices for proofs adapted from PaperLib and Foundation. The [vendor documentation](vendor/README.md) lists the bundled dependencies and their licenses.
+[Third-party source adaptations](THIRD_PARTY_NOTICES.md) records the upstream sources, adapted declarations, and modification notices for code adapted from PaperLib and Foundation. The [vendor documentation](vendor/README.md) lists the bundled dependencies and their licenses.
 
 ## References
 
 - **Avigad–Dean–Rute (ADR).** Jeremy Avigad, Edward T. Dean, and Jason Rute. “Algorithmic randomness, reverse mathematics, and the dominated convergence theorem.” *Annals of Pure and Applied Logic* 163(12) (2012), 1854–1864. [doi:10.1016/j.apal.2012.05.010](https://doi.org/10.1016/j.apal.2012.05.010). [arXiv:1106.0775v3](https://arxiv.org/abs/1106.0775v3). See §3, the definition immediately before Proposition 3.6.
 - **Barmpalias et al. (Tianyuan problems).** George Barmpalias et al. “Open Problems in Computability Theory and Descriptive Set Theory.” Problems presented at the Tianyuan Workshop on Computability Theory and Descriptive Set Theory, 16–20 June 2025. [arXiv:2507.03972v1](https://arxiv.org/abs/2507.03972v1), submitted 5 July 2025. See §5 (Wei Wang), Problems 12–13.
 - **BCWWY.** David Belanger, C. T. Chong, Wei Wang, Tin Lok Wong, and Yue Yang. “Where pigeonhole principles meet König lemmas.” *Transactions of the American Mathematical Society* 374(11) (2021), 8275–8303. [arXiv:1912.03487v1](https://arxiv.org/abs/1912.03487v1), submitted 7 December 2019. Numbered results and definitions cited here follow arXiv v1; see Definitions 2.5 and 3.1, Theorem 2.3, Corollary 3.15, and Theorem 4.1.
-- **Conidis–Slaman.** Chris J. Conidis and Theodore A. Slaman. “Random reals, the rainbow Ramsey theorem, and arithmetic conservation.” *The Journal of Symbolic Logic* 78(1) (2013), 195–206. [doi:10.2178/jsl.7801130](https://doi.org/10.2178/jsl.7801130). See §2 and Theorem 3.3 for the lower bound $`C\subseteq H`$.
+- **Conidis–Slaman.** Chris J. Conidis and Theodore A. Slaman. “Random reals, the rainbow Ramsey theorem, and arithmetic conservation.” *The Journal of Symbolic Logic* 78(1) (2013), 195–206. [doi:10.2178/jsl.7801130](https://doi.org/10.2178/jsl.7801130). See §2 and Theorem 3.3 for the cardinality lower bound in their formalization of relative 2-randomness.[^conidis-slaman-formulation]
 - **Dimitracopoulos–Paris.** C. Dimitracopoulos and J. Paris. “The Pigeonhole Principle and Fragments of Arithmetic.” *Zeitschrift für mathematische Logik und Grundlagen der Mathematik* 32 (1986), 73–80. [doi:10.1002/malq.19860320109](https://doi.org/10.1002/malq.19860320109).
 - **Erdős–Rado.** P. Erdős and R. Rado. “Combinatorial Theorems on Classifications of Subsets of a Given Set.” *Proceedings of the London Mathematical Society*, Series 3, 2(1) (1952), 417–439. [doi:10.1112/plms/s3-2.1.417](https://doi.org/10.1112/plms/s3-2.1.417). See Theorem 1 and its proof, pp. 420–423.
 - **Erdős–Szekeres.** P. Erdős and G. Szekeres. “A combinatorial problem in geometry.” *Compositio Mathematica* 2 (1935), 463–470. [Original article](https://numdam.org/item/CM_1935__2__463_0/). See p. 466, equation (3).
